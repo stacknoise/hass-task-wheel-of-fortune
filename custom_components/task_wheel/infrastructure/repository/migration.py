@@ -14,6 +14,7 @@ from ...const.keys import (
     KEY_DECISIONS,
     KEY_DUE_DAYS,
     KEY_FREQUENCY,
+    KEY_ID,
     KEY_PERIOD_INDEX,
     KEY_REPLACES,
     KEY_ROUNDS,
@@ -223,7 +224,7 @@ def _schedule_plan(data: dict[str, object]) -> dict[str, object]:
     schedules, tasks = data.get(KEY_SCHEDULES), data.get(KEY_TASKS)
     if not isinstance(schedules, list) or not isinstance(tasks, list):
         return data
-    by_id = {t.get("id"): t for t in tasks if isinstance(t, dict)}
+    by_id = {t.get(KEY_ID): t for t in tasks if isinstance(t, dict)}
     return {
         **data,
         KEY_SCHEDULES: [

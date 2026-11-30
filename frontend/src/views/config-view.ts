@@ -263,44 +263,49 @@ export abstract class ConfigView<
       >
         ${this.tabs()}
         <section class="editor">${this.form(draft, snapshot)} ${this.#banner()}</section>
-        <div class="buttons" slot="actions">
-          ${this.status()}
-          <button
-            type="button"
-            class="primary"
-            ?disabled=${this._busy || !this.canSave()}
-            @click=${() => {
-              void this.#save();
-            }}
-          >
-            ${this.text('form.save')}
-          </button>
-          <button
-            type="button"
-            class="secondary"
-            @click=${() => {
-              this.#close();
-            }}
-          >
-            ${this.text('form.cancel')}
-          </button>
-          ${
-            creating
-              ? nothing
-              : html`<button
-                  type="button"
-                  class="danger"
-                  ?disabled=${this._busy}
-                  @click=${() => {
-                    this._confirm = true;
-                  }}
-                >
-                  ${this.text('form.delete')}
-                </button>`
-          }
-        </div>
+        ${this.#actions(creating)}
       </tw-dialog>
     `;
+  }
+
+  /** Fußzeile des Dialogs: Stand, Speichern, Abbrechen und beim Bearbeiten Löschen. */
+  #actions(creating: boolean): TemplateResult {
+    return html`<div class="buttons" slot="actions">
+      ${this.status()}
+      <button
+        type="button"
+        class="primary"
+        ?disabled=${this._busy || !this.canSave()}
+        @click=${() => {
+          void this.#save();
+        }}
+      >
+        ${this.text('form.save')}
+      </button>
+      <button
+        type="button"
+        class="secondary"
+        @click=${() => {
+          this.#close();
+        }}
+      >
+        ${this.text('form.cancel')}
+      </button>
+      ${
+        creating
+          ? nothing
+          : html`<button
+              type="button"
+              class="danger"
+              ?disabled=${this._busy}
+              @click=${() => {
+                this._confirm = true;
+              }}
+            >
+              ${this.text('form.delete')}
+            </button>`
+      }
+    </div>`;
   }
 
   #confirmDelete(): TemplateResult {

@@ -9,6 +9,7 @@ import {
   SLOT_CYCLE_HEIGHT,
   SLOT_CYCLES,
   SLOT_FADE_HEIGHT,
+  SLOT_FADE_OPACITY,
   SLOT_FRAME_RADIUS,
   SLOT_FRAME_STROKE,
   SLOT_HALF,
@@ -250,8 +251,8 @@ export class TwSlot extends StageElement {
     const left = `0,${numberText(REEL_MIDDLE - arrow)} ${numberText(arrow)},${numberText(REEL_MIDDLE)} 0,${numberText(REEL_MIDDLE + arrow)}`;
     const right = `${numberText(SLOT_REEL_WIDTH)},${numberText(REEL_MIDDLE - arrow)} ${numberText(SLOT_REEL_WIDTH - arrow)},${numberText(REEL_MIDDLE)} ${numberText(SLOT_REEL_WIDTH)},${numberText(REEL_MIDDLE + arrow)}`;
     return svg`
-      <rect class="fade" x="0" y="0" width=${SLOT_REEL_WIDTH} height=${SLOT_FADE_HEIGHT} opacity="0.25"></rect>
-      <rect class="fade" x="0" y=${SLOT_REEL_HEIGHT - SLOT_FADE_HEIGHT} width=${SLOT_REEL_WIDTH} height=${SLOT_FADE_HEIGHT} opacity="0.25"></rect>
+      <rect class="fade" x="0" y="0" width=${SLOT_REEL_WIDTH} height=${SLOT_FADE_HEIGHT} opacity=${SLOT_FADE_OPACITY}></rect>
+      <rect class="fade" x="0" y=${SLOT_REEL_HEIGHT - SLOT_FADE_HEIGHT} width=${SLOT_REEL_WIDTH} height=${SLOT_FADE_HEIGHT} opacity=${SLOT_FADE_OPACITY}></rect>
       <line class="payline" x1="0" x2=${SLOT_REEL_WIDTH} y1=${REEL_MIDDLE} y2=${REEL_MIDDLE}></line>
       <polygon class="arrow" points=${left}></polygon>
       <polygon class="arrow" points=${right}></polygon>`;

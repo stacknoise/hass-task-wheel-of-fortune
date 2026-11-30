@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 
 from .constants import (
     ENCODING,
-    LANG_PYTHON,
     LAYER_ORDER,
     MANIFEST_PATH,
     MANIFEST_VERSION_KEY,
@@ -131,8 +130,3 @@ def build_report(root: Path) -> Report:
         edges=build_edges(modules),
         layers=summarize_layers(modules),
     )
-
-
-def is_python(module: ModuleInfo) -> bool:
-    """Wahr für Python-Module."""
-    return module.language == LANG_PYTHON

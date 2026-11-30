@@ -5,6 +5,8 @@ Die Release-Notizen auf GitHub werden zusätzlich aus den Pull Requests erzeugt 
 
 ## [Unveröffentlicht]
 
+- Behoben: In der Auslosung standen deutsche Anführungszeichen um den Zeitplan-Namen auch in der englischen Oberfläche. Die Überschrift und die Ergebnissätze sind jetzt ganze Texte je Sprache
+
 ## [0.9.3] – 2026-11-30
 
 - Behoben: Der Sensor „Nächste Auslosung“ eines manuellen Zeitplans mit überfälligem Termin plante seinen Zeitgeber immer wieder sofort neu und schrieb dabei ununterbrochen den Zustand (Tausende Schreibvorgänge pro Sekunde, Verlauf und Logbuch in Home Assistant wurden extrem langsam). Der Zeitgeber wird jetzt nur für Zeitpunkte in der Zukunft geplant, und der Zustand wird nur bei geänderter Zeit geschrieben

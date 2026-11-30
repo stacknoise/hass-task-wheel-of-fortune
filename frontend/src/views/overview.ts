@@ -44,6 +44,18 @@ import {
 } from './overview-model.ts';
 import { defineOnce } from '../components/define.ts';
 
+type Activity = ReturnType<typeof recentActivity>[number];
+
+/** Die Daten der Karte mit den offenen Zuteilungen. */
+interface AssignmentsData {
+  readonly persons: readonly PersonObject[];
+  readonly personById: ReadonlyMap<string, PersonObject>;
+  readonly taskById: ReadonlyMap<string, TaskObject>;
+  readonly schedules: readonly ScheduleObject[];
+  readonly assignments: readonly AssignmentObject[];
+  readonly rounds: readonly RoundHead[];
+}
+
 /** Übersicht: nächste Auslosung, offene Zuteilungen mit Erledigen und Tauschen, Punkte, Aktivität. */
 export class TwOverviewView extends LitElement {
   static override properties = {
@@ -159,7 +171,14 @@ export class TwOverviewView extends LitElement {
     const personById = indexById(persons);
     return html`
       ${this.#nextDraw(upcomingDraws(schedules), tasks, snapshot.now)}
-      ${this.#assignments(persons, personById, indexById(tasks), schedules, assignments, rounds)}
+      ${this.#assignments({
+        persons,
+        personById,
+        taskById: indexById(tasks),
+        schedules,
+        assignments,
+        rounds,
+      })}
       ${this.#pointsCard(personById)} ${this.#activityCard(personById, indexById(tasks))}
     `;
   }
@@ -187,6 +206,24 @@ export class TwOverviewView extends LitElement {
     `;
   }
 
+  /** Blättert zum vorigen oder nächsten Zeitplan. */
+  #planButton(
+    label: TextKey,
+    symbol: string,
+    disabled: boolean,
+    onClick: () => void,
+  ): TemplateResult {
+    return html`<button
+      type="button"
+      class="action"
+      aria-label=${this.#text(label)}
+      ?disabled=${disabled}
+      @click=${onClick}
+    >
+      ${symbol}
+    </button>`;
+  }
+
   #drawDetails(
     draw: ScheduleObject,
     count: number,
@@ -200,34 +237,18 @@ export class TwOverviewView extends LitElement {
     };
     return html`
       <div class="row">
-        <button
-          type="button"
-          class="action"
-          aria-label=${this.#text('overview.prevPlan')}
-          ?disabled=${count < PAIR}
-          @click=${() => {
-            step(-1);
-          }}
-        >
-          ‹
-        </button>
+        ${this.#planButton('overview.prevPlan', '‹', count < PAIR, () => {
+          step(-1);
+        })}
         <div class="grow">
           ${this.#drawText(draw, names, now)}
           <div class="muted">
             ${this.#text('overview.position', { position: index + 1, count })}
           </div>
         </div>
-        <button
-          type="button"
-          class="action"
-          aria-label=${this.#text('overview.nextPlan')}
-          ?disabled=${count < PAIR}
-          @click=${() => {
-            step(1);
-          }}
-        >
-          ›
-        </button>
+        ${this.#planButton('overview.nextPlan', '›', count < PAIR, () => {
+          step(1);
+        })}
       </div>
     `;
   }
@@ -250,15 +271,8 @@ export class TwOverviewView extends LitElement {
     `;
   }
 
-  #assignments(
-    persons: readonly PersonObject[],
-    personById: ReadonlyMap<string, PersonObject>,
-    taskById: ReadonlyMap<string, TaskObject>,
-    schedules: readonly ScheduleObject[],
-    assignments: readonly AssignmentObject[],
-    rounds: readonly RoundHead[],
-  ): TemplateResult {
-    const visible = filterByPerson(assignments, this._filter);
+  #assignments(data: AssignmentsData): TemplateResult {
+    const { persons, assignments } = data;
     return html`
       <section class="card assignments">
         <div class="row">
@@ -277,23 +291,28 @@ export class TwOverviewView extends LitElement {
             ? html`<p class="error" role="alert">${this.#text('overview.actionError')}</p>`
             : nothing
         }
-        ${
-          visible.length === 0
-            ? html`<p class="empty">${this.#text('overview.noAssignments')}</p>`
-            : assignmentGroups({
-                language: this.language,
-                groups: groupByRound(visible, rounds, schedules),
-                persons,
-                personById,
-                taskById,
-                areas: this.#areas(),
-                swapOpen: this._swapOpen,
-                busy: this._busy,
-                handlers: this.#handlers(),
-              })
-        }
+        ${this.#assignmentList(data)}
       </section>
     `;
+  }
+
+  /** Die offenen Zuteilungen der gewählten Person, nach Runde gruppiert. */
+  #assignmentList(data: AssignmentsData): TemplateResult {
+    const visible = filterByPerson(data.assignments, this._filter);
+    if (visible.length === 0) {
+      return html`<p class="empty">${this.#text('overview.noAssignments')}</p>`;
+    }
+    return assignmentGroups({
+      language: this.language,
+      groups: groupByRound(visible, data.rounds, data.schedules),
+      persons: data.persons,
+      personById: data.personById,
+      taskById: data.taskById,
+      areas: this.#areas(),
+      swapOpen: this._swapOpen,
+      busy: this._busy,
+      handlers: this.#handlers(),
+    });
   }
 
   #handlers(): AssignmentHandlers {
@@ -358,6 +377,30 @@ export class TwOverviewView extends LitElement {
     return this.#store.areaNames();
   }
 
+  /** Eine Zeile der letzten Aktivität. */
+  #activityRow(
+    { assignment, at }: Activity,
+    personById: ReadonlyMap<string, PersonObject>,
+    taskById: ReadonlyMap<string, TaskObject>,
+    areas: AreaNames,
+  ): TemplateResult {
+    return html`<li class="row nowrap">
+      <div class="grow">
+        ${personById.get(assignment.person_id)?.name ?? this.#text('common.unknownPerson')} ·
+        ${taskById.get(assignment.task_id)?.name ?? this.#text('common.unknownTask')}
+        ${roomTags(
+          areas,
+          taskById.get(assignment.task_id)?.area_ids,
+          this.#text('common.unknownArea'),
+        )}
+        <div class="muted">${formatDateTime(at, this.language)}</div>
+      </div>
+      <tw-badge class="fixed" tone=${STATUS_TONES[assignment.status]}
+        >${this.#text(`status.${assignment.status}`)}</tw-badge
+      >
+    </li>`;
+  }
+
   #activityCard(
     personById: ReadonlyMap<string, PersonObject>,
     taskById: ReadonlyMap<string, TaskObject>,
@@ -375,26 +418,7 @@ export class TwOverviewView extends LitElement {
                 ${repeat(
                   items,
                   (item) => item.assignment.id,
-                  ({ assignment, at }) =>
-                    html`<li class="row nowrap">
-                      <div class="grow">
-                        ${
-                          personById.get(assignment.person_id)?.name ??
-                          this.#text('common.unknownPerson')
-                        }
-                        ·
-                        ${taskById.get(assignment.task_id)?.name ?? this.#text('common.unknownTask')}
-                        ${roomTags(
-                          areas,
-                          taskById.get(assignment.task_id)?.area_ids,
-                          this.#text('common.unknownArea'),
-                        )}
-                        <div class="muted">${formatDateTime(at, this.language)}</div>
-                      </div>
-                      <tw-badge class="fixed" tone=${STATUS_TONES[assignment.status]}
-                        >${this.#text(`status.${assignment.status}`)}</tw-badge
-                      >
-                    </li>`,
+                  (item) => this.#activityRow(item, personById, taskById, areas),
                 )}
               </ul>`
         }
