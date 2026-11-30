@@ -5,6 +5,8 @@ Die Release-Notizen auf GitHub werden zusätzlich aus den Pull Requests erzeugt 
 
 ## [Unveröffentlicht]
 
+- Behoben: Der Sensor „Nächste Auslosung“ eines manuellen Zeitplans mit überfälligem Termin plante seinen Zeitgeber immer wieder sofort neu und schrieb dabei ununterbrochen den Zustand (Tausende Schreibvorgänge pro Sekunde, Verlauf und Logbuch in Home Assistant wurden extrem langsam). Der Zeitgeber wird jetzt nur für Zeitpunkte in der Zukunft geplant, und der Zustand wird nur bei geänderter Zeit geschrieben
+
 ## [0.9.2] – 2026-11-25
 
 - **Geändert:** Das Entscheidungslog zeigt keine Aufgaben mehr, die in einer Auslosung nicht vorkamen (noch nicht fällig oder zurückgestellt). Der Vermerk „zufällig nachgezogen“ beim Gewinner bleibt. Alte Einträge laden weiter, das Feld wird beim Laden verworfen

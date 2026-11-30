@@ -83,6 +83,7 @@ class NextDrawSensor(TaskWheelSensor):
     """Nächste Auslosung; rechnet nach dem Zeitpunkt neu, auch wenn die Auslosung ausfiel."""
 
     _cancel_refresh: Callable[[], None] | None = None
+    _armed_value: dt.datetime | None = None
 
     async def async_added_to_hass(self) -> None:
         """Hört auf das Signal und plant die Neuberechnung."""
@@ -97,18 +98,27 @@ class NextDrawSensor(TaskWheelSensor):
 
     @callback
     def _arm(self) -> None:
-        """Plant die Neuberechnung kurz nach dem angezeigten Zeitpunkt."""
+        """Plant die Neuberechnung kurz nach dem angezeigten Zeitpunkt.
+
+        Geplant wird nur ein Zeitpunkt, der strikt in der Zukunft liegt. Ein überfälliger Termin
+        (manueller Zeitplan, dessen Auslosung aussteht) ändert sich erst durch eine Auslosung,
+        und die meldet das Signal; ein sofort feuernder Zeitgeber würde endlos neu planen.
+        """
         self._cancel()
         value = self.native_value
-        if isinstance(value, dt.datetime):
-            self._cancel_refresh = async_track_point_in_time(
-                self.hass, self._due, value + _REFRESH_DELAY
-            )
+        self._armed_value = value if isinstance(value, dt.datetime) else None
+        if self._armed_value is None:
+            return
+        due_at = self._armed_value + _REFRESH_DELAY
+        if due_at > self._data.clock():
+            self._cancel_refresh = async_track_point_in_time(self.hass, self._due, due_at)
 
     @callback
     def _due(self, _now: dt.datetime) -> None:
+        """Schreibt den Zustand nur, wenn sich der Wert seit dem Planen geändert hat."""
         self._cancel_refresh = None
-        self._handle_update()
+        if self.native_value != self._armed_value:
+            self._handle_update()
 
     @callback
     def _cancel(self) -> None:
