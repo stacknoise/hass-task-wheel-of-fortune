@@ -1,6 +1,7 @@
 """Lesebefehle: Snapshot, Abonnement mit Deltas, Historie, Statistik (angemeldete Benutzer)."""
 
-from typing import Any, Final
+import datetime as dt
+from typing import Any, Final, TypedDict
 
 import voluptuous as vol
 
@@ -93,15 +94,31 @@ def _subscribe(request: Request) -> Reply:
     return Reply(snapshot.to_wire(), on_close=unsubscribe)
 
 
-def history_filter(params: Params) -> HistoryFilter:
-    """Filter aus den Feldern der Nachricht (Zeiten als ISO-Text, Status als Schlüssel)."""
-    return HistoryFilter(
+class _EntryFilter(TypedDict):
+    """Die Felder, die Historie und Entscheidungslog gleich filtern."""
+
+    schedule_id: str | None
+    person_id: str | None
+    task_id: str | None
+    since: dt.datetime | None
+    until: dt.datetime | None
+
+
+def _entry_filter(params: Params) -> _EntryFilter:
+    """Gemeinsame Filterfelder aus der Nachricht (Zeiten als ISO-Text)."""
+    return _EntryFilter(
         schedule_id=params.get(WS_FIELD_SCHEDULE_ID),
         person_id=params.get(WS_FIELD_PERSON_ID),
         task_id=params.get(WS_FIELD_TASK_ID),
-        status=_DECODE_STATUS(params.get(WS_FIELD_STATUS)),
         since=_DECODE_TIME(params.get(WS_FIELD_SINCE)),
         until=_DECODE_TIME(params.get(WS_FIELD_UNTIL)),
+    )
+
+
+def history_filter(params: Params) -> HistoryFilter:
+    """Filter aus den Feldern der Nachricht (Zeiten als ISO-Text, Status als Schlüssel)."""
+    return HistoryFilter(
+        **_entry_filter(params), status=_DECODE_STATUS(params.get(WS_FIELD_STATUS))
     )
 
 
@@ -119,14 +136,7 @@ def _history_list(request: Request) -> Reply:
 
 def decision_filter(params: Params) -> DecisionFilter:
     """Filter des Entscheidungslogs aus den Feldern der Nachricht."""
-    return DecisionFilter(
-        schedule_id=params.get(WS_FIELD_SCHEDULE_ID),
-        person_id=params.get(WS_FIELD_PERSON_ID),
-        task_id=params.get(WS_FIELD_TASK_ID),
-        kind=_DECODE_KIND(params.get(WS_FIELD_KIND)),
-        since=_DECODE_TIME(params.get(WS_FIELD_SINCE)),
-        until=_DECODE_TIME(params.get(WS_FIELD_UNTIL)),
-    )
+    return DecisionFilter(**_entry_filter(params), kind=_DECODE_KIND(params.get(WS_FIELD_KIND)))
 
 
 def _decisions_list(request: Request) -> Reply:

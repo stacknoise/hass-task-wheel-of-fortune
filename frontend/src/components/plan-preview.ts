@@ -204,6 +204,7 @@ export class TwPlanPreview extends LocalizedElement {
   declare loading: boolean;
   declare _scope: TrackScope;
 
+  // codeskimr: allow CHK-102 only sets the default values of the reactive properties
   constructor() {
     super();
     this.preview = undefined;
