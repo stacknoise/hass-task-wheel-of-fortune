@@ -145,6 +145,7 @@ export class TwEntryEditor extends LocalizedElement {
   declare _filter: EntryFilter;
   declare _room: string;
 
+  // codeskimr: allow CHK-102 only sets the default values of the reactive properties
   constructor() {
     super();
     this.tasks = [];

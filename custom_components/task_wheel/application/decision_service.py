@@ -39,6 +39,7 @@ class DecisionPage:
 class DecisionService:
     """Schreibt und liest das Log; Namen werden zum Zeitpunkt der Entscheidung festgehalten."""
 
+    # codeskimr: allow CHK-102 stores the injected collaborators in fields, nothing else
     def __init__(
         self,
         config: ConfigRepository,

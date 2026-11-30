@@ -402,6 +402,17 @@ class Round(Model):
 
 # --- Einstellungen ------------------------------------------------------------------------------
 
+# Feld, Unter- und Obergrenze; die Reihenfolge bestimmt, welcher Fehler zuerst gemeldet wird
+_SETTINGS_RANGES: Final[tuple[tuple[str, float, float], ...]] = (
+    ("jokers_per_month", limits.JOKERS_MIN, limits.JOKERS_MAX),
+    ("fairness_window_days", limits.FAIRNESS_WINDOW_MIN, limits.FAIRNESS_WINDOW_MAX),
+    ("history_retention_days", limits.RETENTION_MIN, limits.RETENTION_MAX),
+    ("decision_retention_days", limits.DECISION_RETENTION_MIN, limits.DECISION_RETENTION_MAX),
+    ("late_points_factor", limits.LATE_FACTOR_MIN, limits.LATE_FACTOR_MAX),
+    ("missed_points_factor", limits.MISSED_FACTOR_MIN, limits.MISSED_FACTOR_MAX),
+    ("missed_grace_hours", limits.GRACE_HOURS_MIN, limits.GRACE_HOURS_MAX),
+)
+
 
 @dataclass(slots=True, frozen=True, kw_only=True)
 class Settings(Model):
@@ -419,42 +430,5 @@ class Settings(Model):
 
     def __post_init__(self) -> None:
         """Prüft alle Grenzen aus `const/limits.py`."""
-        ensure_range(
-            "jokers_per_month", self.jokers_per_month, limits.JOKERS_MIN, limits.JOKERS_MAX
-        )
-        ensure_range(
-            "fairness_window_days",
-            self.fairness_window_days,
-            limits.FAIRNESS_WINDOW_MIN,
-            limits.FAIRNESS_WINDOW_MAX,
-        )
-        ensure_range(
-            "history_retention_days",
-            self.history_retention_days,
-            limits.RETENTION_MIN,
-            limits.RETENTION_MAX,
-        )
-        ensure_range(
-            "decision_retention_days",
-            self.decision_retention_days,
-            limits.DECISION_RETENTION_MIN,
-            limits.DECISION_RETENTION_MAX,
-        )
-        ensure_range(
-            "late_points_factor",
-            self.late_points_factor,
-            limits.LATE_FACTOR_MIN,
-            limits.LATE_FACTOR_MAX,
-        )
-        ensure_range(
-            "missed_points_factor",
-            self.missed_points_factor,
-            limits.MISSED_FACTOR_MIN,
-            limits.MISSED_FACTOR_MAX,
-        )
-        ensure_range(
-            "missed_grace_hours",
-            self.missed_grace_hours,
-            limits.GRACE_HOURS_MIN,
-            limits.GRACE_HOURS_MAX,
-        )
+        for name, low, high in _SETTINGS_RANGES:
+            ensure_range(name, getattr(self, name), low, high)

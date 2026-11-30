@@ -45,6 +45,17 @@ Please report security vulnerabilities confidentially, see [SECURITY.md](../SECU
 
 `.codeskimr.toml` in the repository root defines the layers for CodeSkimr (Python backend and TypeScript panel). They mirror the layers of `docs/CODE_DOKU.md` §2 and the `import-linter` and `eslint-plugin-boundaries` rules. Layers only apply to folder projects in CodeSkimr (not to git projects). After a change: rescan the folder and run `check_rules`; violations are reported, not fixed by loosening `may_use`. Keep the file in sync when a package is added, renamed or moved.
 
+### Convention check
+
+`codeskimr check` (MCP: `check_conventions`) applies the default limits plus the `[conventions]` table of `.codeskimr.toml`. A field-assignment function whose duplicate finding (`CHK-102`) is a false positive gets the comment `codeskimr: allow CHK-102 <reason>` directly above it (`rg "codeskimr: allow CHK-102"` lists them). It only works for functions with cognitive complexity 0.
+
+CodeSkimr (1.1.0-rc.7, per its documentation) has no setting for the following, so these findings are expected noise:
+
+- `CHK-101` has no allow list. It reports `""`, `0.0`, logging format strings, f-strings, field names passed to `ensure_*()` and, in TypeScript, Lit templates, union values, i18n keys and DOM names. The rule can only be switched off as a whole (`disabled_rules`); it stays on.
+- `max_parameters` is global, there is no separate limit for constructors, and `CHK-106` has no per-function exception (`__init__` of services, `compose` in `runtime.py`).
+- `CHK-102` still reports constructors that contain `... or NoEvents()` (cognitive complexity above 0).
+- Test helpers named `*.testing.ts` are checked like production code (test detection uses folder names and the patterns of the language pack).
+
 ## Releasing (for developers)
 
 1. Raise the version in all places, via pull request to `main`: `custom_components/task_wheel/manifest.json`,

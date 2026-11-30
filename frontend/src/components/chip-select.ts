@@ -78,6 +78,7 @@ export class TwChipSelect extends LitElement {
   declare error: string;
   declare compact: boolean;
 
+  // codeskimr: allow CHK-102 only sets the default values of the reactive properties
   constructor() {
     super();
     this.label = '';

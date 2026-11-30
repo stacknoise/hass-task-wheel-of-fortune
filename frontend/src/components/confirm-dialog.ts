@@ -46,6 +46,7 @@ export class TwConfirmDialog extends ModalElement {
   declare primary: boolean;
   declare busy: boolean;
 
+  // codeskimr: allow CHK-102 only sets the default values of the reactive properties
   constructor() {
     super();
     this.label = '';

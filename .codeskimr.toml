@@ -1,6 +1,15 @@
 # CodeSkimr-Schichten für das Projekt (Anleitung: docs/DEVELOPMENT.md, Abschnitt "CodeSkimr-Schichten").
 # Reihenfolge zählt: gehört ein Name mehreren Schichten, gewinnt die erste.
 
+# ---------- Konventionsprüfung (CHK-101, 102, 104, 105, 106) ----------
+# Die Grenzen bleiben auf den Standardwerten. Testordner sind ausgenommen; *.test.ts, *.spec.ts und
+# test_*.py erkennt CodeSkimr selbst. Einzelne CHK-102-Ausnahmen stehen als Kommentar
+# "codeskimr: allow CHK-102 <Grund>" direkt über der Funktion. Was sich nicht einstellen lässt:
+# docs/DEVELOPMENT.md, Abschnitt "Convention check".
+
+[conventions]
+test_folders = ["tests", "benches", "e2e"]
+
 # ---------- Backend (Python, custom_components/task_wheel) ----------
 # Entspricht den Schichten in docs/CODE_DOKU.md §2. Die Laufzeitdaten (runtime, entry_lookup) sind eine
 # eigene Schicht, weil Schnittstellen sie nutzen und der Einstieg sie aufbaut (sonst Zyklus Einstieg <-> Schnittstellen).
