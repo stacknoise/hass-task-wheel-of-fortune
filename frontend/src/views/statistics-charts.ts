@@ -64,7 +64,7 @@ export function weeklyChart(
         ${
           point.y === undefined
             ? ''
-            : svg`<circle class="dot" cx=${point.x} cy=${point.y} r="4"></circle>`
+            : svg`<circle class="dot" cx=${point.x} cy=${point.y} r=${CHART.dotRadius}></circle>`
         }
         <text class="axis" x=${point.x} y=${CHART.labelY} text-anchor="middle">${formatShortDate(point.weekStart, language)}</text>`,
     )}

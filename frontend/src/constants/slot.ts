@@ -34,5 +34,6 @@ export const SLOT_PAYLINE_WIDTH = 3;
 export const SLOT_PAYLINE_ARROW = 12;
 export const SLOT_CELL_GAP = 3;
 export const SLOT_FADE_HEIGHT = 56;
+export const SLOT_FADE_OPACITY = 0.25;
 export const SLOT_CLIP_ID = 'reel-clip';
 export const SLOT_WIN_CLASS = 'win';

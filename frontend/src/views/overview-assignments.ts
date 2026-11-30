@@ -115,13 +115,13 @@ function swapChoice(
 
 const ACTION = { complete: 'complete', skip: 'skip', swap: 'swap' } as const;
 
-function rowActions(
+/** Die Menüeinträge einer offenen Zuteilung. */
+function actionItems(
+  task: TaskObject | undefined,
   assignment: AssignmentObject,
-  context: AssignmentsContext,
   text: Translate,
-): TemplateResult {
-  const task = context.taskById.get(assignment.task_id);
-  const items: readonly ActionItem[] = [
+): readonly ActionItem[] {
+  return [
     {
       id: ACTION.complete,
       label: text('overview.complete'),
@@ -140,17 +140,34 @@ function rowActions(
       question: text('overview.skipQuestion'),
     },
   ];
-  const run: Readonly<Record<string, () => void>> = {
+}
+
+/** Was die Wahl eines Menüeintrags auslöst. */
+function actionRunners(
+  assignmentId: string,
+  handlers: AssignmentHandlers,
+): Readonly<Record<string, () => void>> {
+  return {
     [ACTION.complete]: () => {
-      context.handlers.complete(assignment.id);
+      handlers.complete(assignmentId);
     },
     [ACTION.skip]: () => {
-      context.handlers.skip(assignment.id);
+      handlers.skip(assignmentId);
     },
     [ACTION.swap]: () => {
-      context.handlers.toggleSwap(assignment.id);
+      handlers.toggleSwap(assignmentId);
     },
   };
+}
+
+function rowActions(
+  assignment: AssignmentObject,
+  context: AssignmentsContext,
+  text: Translate,
+): TemplateResult {
+  const task = context.taskById.get(assignment.task_id);
+  const items = actionItems(task, assignment, text);
+  const run = actionRunners(assignment.id, context.handlers);
   return html`
     <tw-action-menu
       language=${context.language}

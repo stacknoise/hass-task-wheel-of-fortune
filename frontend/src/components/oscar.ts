@@ -1,4 +1,5 @@
 import { css, html, unsafeCSS } from 'lit';
+import type { DirectiveResult } from 'lit/directive.js';
 import type { TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { styleMap } from 'lit/directives/style-map.js';
@@ -316,11 +317,9 @@ export class TwOscar extends StageElement {
     return translate(key, this.language, params);
   }
 
-  protected override render(): TemplateResult {
-    const shares = sharesOf(this.segments);
-    const winner = shares.find((share) => share.id === this.#winner);
-    const reached = PHASES.slice(0, PHASES.indexOf(this.#phase) + 1).map((phase) => `at-${phase}`);
-    const style = styleMap({
+  /** Zeiten der Phasen und die Stelle der beleuchteten Karte als CSS-Variablen. */
+  #sceneStyle(shares: readonly Share[]): DirectiveResult {
+    return styleMap({
       '--tw-curtain': `${String(OSCAR_CURTAIN_MS)}ms`,
       '--tw-envelope': `${String(OSCAR_ENVELOPE_MS)}ms`,
       '--tw-flap': `${String(OSCAR_FLAP_MS)}ms`,
@@ -334,10 +333,16 @@ export class TwOscar extends StageElement {
       ),
       '--tw-lose-opacity': String(OSCAR_LOSER_OPACITY),
     });
+  }
+
+  protected override render(): TemplateResult {
+    const shares = sharesOf(this.segments);
+    const winner = shares.find((share) => share.id === this.#winner);
+    const reached = PHASES.slice(0, PHASES.indexOf(this.#phase) + 1).map((phase) => `at-${phase}`);
     return html`
       <div
         class="scene ${reached.join(' ')} ${this.#still ? 'still' : EMPTY_TEXT}"
-        style=${style}
+        style=${this.#sceneStyle(shares)}
         role="img"
         aria-label=${this.label}
         data-phase=${this.#phase}

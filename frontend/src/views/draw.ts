@@ -20,7 +20,7 @@ import {
 import type { AnimationKind } from '../constants/index.ts';
 import { formatDateTime } from '../i18n/format.ts';
 import { translate } from '../i18n/index.ts';
-import type { TextKey } from '../i18n/index.ts';
+import type { TextKey, TextParams } from '../i18n/index.ts';
 import {
   DrawSession,
   awaitsLastSpin,
@@ -168,8 +168,8 @@ export class TwDrawView extends LitElement {
     return roomTags(this.#areas, task?.areaIds, this.#text('common.unknownArea'));
   }
 
-  #text(key: TextKey): string {
-    return translate(key, this.language);
+  #text(key: TextKey, params?: TextParams): string {
+    return translate(key, this.language, params);
   }
 
   async #animate(result: TaskDrawWire, last: boolean): Promise<void> {
@@ -188,6 +188,36 @@ export class TwDrawView extends LitElement {
     }
   }
 
+  /** Auswahl des Zeitplans; während einer Runde gesperrt. */
+  #schedulePicker(
+    schedules: readonly ScheduleInfo[],
+    scheduleId: string,
+    idle: boolean,
+  ): TemplateResult {
+    return html`<div>
+      <label for="schedule">${this.#text('draw.schedule')}</label>
+      <select
+        id="schedule"
+        .value=${scheduleId}
+        ?disabled=${!idle}
+        @change=${(event: Event) => {
+          this._scheduleId = (event.target as HTMLSelectElement).value;
+        }}
+      >
+        ${repeat(
+          schedules,
+          (schedule) => schedule.id,
+          (schedule) => html`<option value=${schedule.id}>${schedule.name}</option>`,
+        )}
+      </select>
+      ${
+        schedules.length === 0
+          ? html`<span class="muted">${this.#text('draw.schedule.none')}</span>`
+          : nothing
+      }
+    </div>`;
+  }
+
   #side(
     state: DrawState,
     tasks: ReadonlyMap<string, TaskInfo>,
@@ -200,28 +230,7 @@ export class TwDrawView extends LitElement {
     const idle = isIdle(state);
     return html`
       <section class="card">
-        <div>
-          <label for="schedule">${this.#text('draw.schedule')}</label>
-          <select
-            id="schedule"
-            .value=${scheduleId}
-            ?disabled=${!idle}
-            @change=${(event: Event) => {
-              this._scheduleId = (event.target as HTMLSelectElement).value;
-            }}
-          >
-            ${repeat(
-              schedules,
-              (schedule) => schedule.id,
-              (schedule) => html`<option value=${schedule.id}>${schedule.name}</option>`,
-            )}
-          </select>
-          ${
-            schedules.length === 0
-              ? html`<span class="muted">${this.#text('draw.schedule.none')}</span>`
-              : nothing
-          }
-        </div>
+        ${this.#schedulePicker(schedules, scheduleId, idle)}
         ${
           idle
             ? this.#start(scheduleId, open)
@@ -316,7 +325,7 @@ export class TwDrawView extends LitElement {
     const shown = shownCount(state);
     return html`
       <div>
-        <h2>${this.#text('draw.round')} „${scheduleName}“</h2>
+        <h2>${this.#text('draw.round', { name: scheduleName })}</h2>
         <span class="muted">${shown} / ${state.taskIds.length} ${this.#text('draw.drawn')}</span>
       </div>
       <ul>
@@ -465,6 +474,7 @@ export class TwDrawView extends LitElement {
   ): TemplateResult {
     const winner = persons.get(state.current?.winner_id ?? EMPTY_TEXT);
     const last = state.results.length >= state.taskIds.length;
+    const taskName = task?.name ?? EMPTY_TEXT;
     return html`
       ${winner ? html`<tw-confetti></tw-confetti>` : nothing}
       <div class="result" role="status">
@@ -472,11 +482,13 @@ export class TwDrawView extends LitElement {
           winner
             ? html`<tw-avatar name=${winner.name} color=${winner.color}></tw-avatar>
                 <div class="text">
-                  <strong>${winner.name} ${this.#text('draw.takes')} ${task?.name}</strong><br />
+                  <strong
+                    >${this.#text('draw.takes', { person: winner.name, task: taskName })}</strong
+                  ><br />
                   ${this.#room(task)}
                 </div>`
             : html`<div class="text">
-                <strong>${this.#text('draw.nobody')} ${task?.name}</strong><br />
+                <strong>${this.#text('draw.nobody', { task: taskName })}</strong><br />
                 ${this.#room(task)}
                 <span class="muted">${this.#text('draw.nobody.hint')}</span>
               </div>`

@@ -106,6 +106,7 @@ export const CHART = {
   top: 16,
   bottom: 140,
   labelY: 162,
+  dotRadius: 4,
   ticks: [0, HALF, 1],
 } as const;
 

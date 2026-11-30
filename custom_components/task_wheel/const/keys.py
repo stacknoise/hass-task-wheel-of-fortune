@@ -129,6 +129,7 @@ ERR_TOO_DEEP: Final = "too_deep"
 
 # Felder der WebSocket-Nachrichten (KONZEPT §6.4)
 WS_KEY_ID: Final = "id"
+KEY_ID: Final = "id"
 WS_KEY_TYPE: Final = "type"
 WS_FIELD_PERSON_ID: Final = "person_id"
 WS_FIELD_TASK_ID: Final = "task_id"

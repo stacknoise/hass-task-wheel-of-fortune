@@ -165,9 +165,22 @@ export class TwDecisionsView extends LitElement {
     `;
   }
 
+  /** Kennzeichen im Kopf: Art des Tauschs oder die Zahl der vergebenen und offenen Aufgaben. */
+  #badges(record: DecisionRecord): TemplateResult {
+    if (record.exchange) {
+      return html`<tw-badge tone="info"
+        >${this.#text(record.kind === DECISION_KINDS.swap ? 'log.kind.swap' : 'log.kind.exchange')}</tw-badge
+      >`;
+    }
+    const tally = counts(record);
+    return html`<tw-badge tone="success"
+        >${this.#text('log.summary.assigned', { count: tally.assigned })}</tw-badge
+      >
+      ${tally.unassigned > 0 ? html`<tw-badge tone="error">${this.#text('log.summary.unassigned', { count: tally.unassigned })}</tw-badge>` : nothing}`;
+  }
+
   #record(record: DecisionRecord, persons: ReadonlyMap<string, PersonObject>): TemplateResult {
     const exchange = record.exchange;
-    const tally = counts(record);
     const origin =
       record.origin === null ? '' : ` · ${originText(record.origin, (key) => this.#text(key))}`;
     return html`
@@ -177,16 +190,7 @@ export class TwDecisionsView extends LitElement {
             <strong>${record.schedule_name}</strong>
             <span class="muted">${formatDateTime(record.at, this.language)}${origin}</span>
           </span>
-          ${
-            exchange
-              ? html`<tw-badge tone="info"
-                  >${this.#text(record.kind === DECISION_KINDS.swap ? 'log.kind.swap' : 'log.kind.exchange')}</tw-badge
-                >`
-              : html`<tw-badge tone="success"
-                    >${this.#text('log.summary.assigned', { count: tally.assigned })}</tw-badge
-                  >
-                  ${tally.unassigned > 0 ? html`<tw-badge tone="error">${this.#text('log.summary.unassigned', { count: tally.unassigned })}</tw-badge>` : nothing}`
-          }
+          ${this.#badges(record)}
           <span class="chevron" aria-hidden="true">▾</span>
         </summary>
         ${

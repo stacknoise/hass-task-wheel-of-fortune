@@ -39,26 +39,25 @@ def base_ref(environ: dict[str, str]) -> str:
     return f"origin/{target}" if target else FALLBACK_BASE
 
 
-def changed_files(base: str) -> list[str]:
-    """Liefert die gegenüber `base` geänderten Dateien."""
+def _git_diff(base: str, option: str, *paths: str) -> list[str]:
+    """Liefert die Ausgabezeilen von `git diff` zwischen `base` und `HEAD`."""
     output = subprocess.run(  # noqa: S603
-        ["git", "diff", "--name-only", f"{base}...HEAD"],  # noqa: S607
+        ["git", "diff", option, f"{base}...HEAD", *paths],  # noqa: S607
         check=True,
         capture_output=True,
         text=True,
     ).stdout
     return output.splitlines()
+
+
+def changed_files(base: str) -> list[str]:
+    """Liefert die gegenüber `base` geänderten Dateien."""
+    return _git_diff(base, "--name-only")
 
 
 def doc_diff(base: str) -> list[str]:
     """Liefert die Diff-Zeilen der Code-Doku gegenüber `base` (ohne Kontext)."""
-    output = subprocess.run(  # noqa: S603
-        ["git", "diff", "--unified=0", f"{base}...HEAD", "--", DOC_FILE],  # noqa: S607
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
-    return output.splitlines()
+    return _git_diff(base, "--unified=0", "--", DOC_FILE)
 
 
 def code_changed(files: list[str]) -> bool:
