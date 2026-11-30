@@ -5,6 +5,8 @@ Die Release-Notizen auf GitHub werden zusätzlich aus den Pull Requests erzeugt 
 
 ## [Unveröffentlicht]
 
+## [0.9.3] – 2026-11-30
+
 - Behoben: Der Sensor „Nächste Auslosung“ eines manuellen Zeitplans mit überfälligem Termin plante seinen Zeitgeber immer wieder sofort neu und schrieb dabei ununterbrochen den Zustand (Tausende Schreibvorgänge pro Sekunde, Verlauf und Logbuch in Home Assistant wurden extrem langsam). Der Zeitgeber wird jetzt nur für Zeitpunkte in der Zukunft geplant, und der Zustand wird nur bei geänderter Zeit geschrieben
 
 ## [0.9.2] – 2026-11-25
@@ -161,7 +163,8 @@ Erste Veröffentlichung über HACS als benutzerdefiniertes Repository.
 - Fairness-Gewichtung, Tausch mit Joker, „Bleibt unerledigt“, Historie mit CSV-Export und Statistiken
 - Home-Assistant-Anbindung: Dienste, Events, Sensoren, To-do-Listen, Buttons, Benachrichtigungen
 
-[Unveröffentlicht]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.2...HEAD
+[Unveröffentlicht]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.3...HEAD
+[0.9.3]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.8.0...v0.9.0
