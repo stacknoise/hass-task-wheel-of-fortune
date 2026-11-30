@@ -2,6 +2,7 @@
 
 import datetime as dt
 from dataclasses import replace
+from unittest.mock import patch
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
@@ -27,6 +28,7 @@ from .domain import factories as f
 from .test_integration import _setup
 
 DAY = dt.timedelta(days=1)
+SENSOR_MODULE = "custom_components.task_wheel.entities.sensor"
 
 
 def _entity_id(hass: HomeAssistant, domain: str, item_id: str, key: str) -> str | None:
@@ -149,6 +151,36 @@ async def test_next_draw_sensor_follows_the_schedule(hass: HomeAssistant) -> Non
     )
     await hass.async_block_till_done()
     assert _state(hass, "sensor", "s1", KEY_SENSOR_NEXT_DRAW) == "unknown"
+
+
+async def test_overdue_next_draw_does_not_rearm_the_timer(hass: HomeAssistant) -> None:
+    """Regression: überfälliger Termin (manueller Zeitplan) darf keine Endlosschleife auslösen."""
+    _, data = await _setup(hass)
+    overdue = (data.clock() - 2 * DAY).replace(microsecond=0)
+    with patch(f"{SENSOR_MODULE}.async_track_point_in_time") as track:
+        data.schedules.save(
+            f.schedule(start=overdue, automatic=False, task_ids=("t1",)), data.clock()
+        )
+        await hass.async_block_till_done()
+    track.assert_not_called()
+    assert dt_util.parse_datetime(_state(hass, "sensor", "s1", KEY_SENSOR_NEXT_DRAW)) == overdue
+
+
+async def test_future_next_draw_arms_one_timer_and_writes_state_only_on_change(
+    hass: HomeAssistant,
+) -> None:
+    _, data = await _setup(hass)
+    at = (data.clock() + DAY).replace(microsecond=0)
+    with patch(f"{SENSOR_MODULE}.async_track_point_in_time", return_value=lambda: None) as track:
+        data.schedules.save(f.schedule(start=at, automatic=True, task_ids=("t1",)), data.clock())
+        await hass.async_block_till_done()
+    track.assert_called()
+    assert all(call.args[2] > data.clock() for call in track.call_args_list)
+    sensor_id = _entity_id(hass, "sensor", "s1", KEY_SENSOR_NEXT_DRAW)
+    entity = hass.data["sensor"].get_entity(sensor_id)
+    with patch.object(type(entity), "async_write_ha_state") as write:
+        entity._due(data.clock())  # Wert unverändert: kein Schreiben
+    write.assert_not_called()
 
 
 async def test_deleted_person_and_schedule_lose_entities_and_devices(hass: HomeAssistant) -> None:
