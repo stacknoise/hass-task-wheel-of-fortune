@@ -5,6 +5,8 @@ Die Release-Notizen auf GitHub werden zusätzlich aus den Pull Requests erzeugt 
 
 ## [Unveröffentlicht]
 
+## [0.9.4] – 2026-12-01
+
 - Behoben: Die Statistik „Dieser Monat“ zeigte am Monatsersten (noch ohne Zuteilungen) nur den Kasten „Soll/Ist“ und sonst nichts. Die Ansicht ist jetzt immer vollständig (Kennzahlen, Punkte, Wochenverlauf, Matrix, Auszeichnungen); der Hinweis „Noch keine Zuteilungen“ steht oben
 - Behoben: In der Auslosung standen deutsche Anführungszeichen um den Zeitplan-Namen auch in der englischen Oberfläche. Die Überschrift und die Ergebnissätze sind jetzt ganze Texte je Sprache
 
@@ -166,7 +168,8 @@ Erste Veröffentlichung über HACS als benutzerdefiniertes Repository.
 - Fairness-Gewichtung, Tausch mit Joker, „Bleibt unerledigt“, Historie mit CSV-Export und Statistiken
 - Home-Assistant-Anbindung: Dienste, Events, Sensoren, To-do-Listen, Buttons, Benachrichtigungen
 
-[Unveröffentlicht]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.3...HEAD
+[Unveröffentlicht]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.4...HEAD
+[0.9.4]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.0...v0.9.1
