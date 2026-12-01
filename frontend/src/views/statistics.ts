@@ -237,13 +237,10 @@ export class TwStatisticsView extends LitElement {
     if (!report) {
       return html`<p class="empty">${this.#text('common.loading')}</p>`;
     }
-    if (report.kpis.assigned === 0) {
-      return report.goals.length === 0
-        ? html`<p class="empty">${this.#text('statistics.empty')}</p>`
-        : this.#goalsCard(report, tasks, schedules);
-    }
     const personById = indexById(persons);
+    // Auch ohne Zuteilungen (z. B. am Monatsersten) bleibt die Ansicht vollständig; der Hinweis steht oben.
     return html`
+      ${report.kpis.assigned === 0 ? html`<p class="empty">${this.#text('statistics.empty')}</p>` : nothing}
       <div class="kpis">
         ${repeat(
           this.#kpis(report),

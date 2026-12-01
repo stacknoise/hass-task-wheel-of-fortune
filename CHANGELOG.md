@@ -5,6 +5,7 @@ Die Release-Notizen auf GitHub werden zusätzlich aus den Pull Requests erzeugt 
 
 ## [Unveröffentlicht]
 
+- Behoben: Die Statistik „Dieser Monat“ zeigte am Monatsersten (noch ohne Zuteilungen) nur den Kasten „Soll/Ist“ und sonst nichts. Die Ansicht ist jetzt immer vollständig (Kennzahlen, Punkte, Wochenverlauf, Matrix, Auszeichnungen); der Hinweis „Noch keine Zuteilungen“ steht oben
 - Behoben: In der Auslosung standen deutsche Anführungszeichen um den Zeitplan-Namen auch in der englischen Oberfläche. Die Überschrift und die Ergebnissätze sind jetzt ganze Texte je Sprache
 
 ## [0.9.3] – 2026-11-30

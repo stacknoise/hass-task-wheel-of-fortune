@@ -136,6 +136,9 @@ describe('Statistik', () => {
     await vi.waitFor(() => {
       expect(text(view)).toContain('Noch keine Zuteilungen im Zeitraum.');
     });
+    // Die Ansicht bleibt vollständig: Kennzahlen und Karten erscheinen auch ohne Zuteilungen.
+    expect(view.shadowRoot?.querySelectorAll('.kpis .card')).toHaveLength(4);
+    expect(text(view)).toContain('Zuteilungen');
     const failing = fakeHass();
     failing.callWS = ((message: { type: string }) =>
       message.type === WS_STATISTICS_GET
