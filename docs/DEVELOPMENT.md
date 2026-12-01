@@ -49,11 +49,12 @@ Please report security vulnerabilities confidentially, see [SECURITY.md](../SECU
 
 `codeskimr check` (MCP: `check_conventions`) applies the default limits plus the `[conventions]` table of `.codeskimr.toml`. A field-assignment function whose duplicate finding (`CHK-102`) is a false positive gets the comment `codeskimr: allow CHK-102 <reason>` directly above it (`rg "codeskimr: allow CHK-102"` lists them). It only works for functions with cognitive complexity 0.
 
-CodeSkimr (1.1.0-rc.7, per its documentation) has no setting for the following, so these findings are expected noise:
+CodeSkimr 1.1.0-rc.9 does not count empty strings, `0.0`/`1.0` and texts passed directly to a raised exception, a parent constructor or a logging call as literals (`CHK-101`). A *plain constructor* is reported neither as `CHK-102` nor as `CHK-106` and needs no marker. It only stores parameters (also `value or Default()`) and calls the parent constructor. Storing a fixed value (`self._rounds = {}`, `this.label = ''`) makes a constructor a normal function again.
 
-- `CHK-101` has no allow list. It reports `""`, `0.0`, logging format strings, f-strings, field names passed to `ensure_*()` and, in TypeScript, Lit templates, union values, i18n keys and DOM names. The rule can only be switched off as a whole (`disabled_rules`); it stays on.
-- `max_parameters` is global, there is no separate limit for constructors, and `CHK-106` has no per-function exception (`__init__` of services, `compose` in `runtime.py`).
-- `CHK-102` still reports constructors that contain `... or NoEvents()` (cognitive complexity above 0).
+CodeSkimr (1.1.0-rc.9) has no setting for the following, so these findings are expected noise:
+
+- `CHK-101` has no allow list. It reports field names passed to `ensure_*()`, `cast("T", x)`, keys in Python dict literals and, in TypeScript, Lit templates, union values, i18n keys and DOM names. The rule can only be switched off as a whole (`disabled_rules`); it stays on.
+- `max_parameters` is global, there is no separate limit for constructors that are not plain, and `CHK-106` has no per-function exception (`DrawService.__init__`, `compose` in `runtime.py`).
 - Test helpers named `*.testing.ts` are checked like production code (test detection uses folder names and the patterns of the language pack).
 
 ## Releasing (for developers)
