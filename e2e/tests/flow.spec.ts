@@ -10,7 +10,7 @@ const openRows = (page: Page) =>
   page.locator(".assignments li", { hasText: TASK_NAME });
 const READY_MS = 30_000;
 const HOUR_MS = 3_600_000;
-// Budget für das Laden des Panels bis zur ersten Ansicht (Messwert: docs/CODE_DOKU.md §3.2)
+// Budget für das Laden des Panels bis zur ersten Ansicht
 const PANEL_LOAD_BUDGET_MS = 5000;
 
 // Bei einem Fehler stehen Ereignisse und Zustand der Seite im Protokoll (der Artefakt-Download ist nicht immer erreichbar)

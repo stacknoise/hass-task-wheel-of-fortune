@@ -9,7 +9,7 @@ Short version of the rules (details in KONZEPT.md §10):
 - Clear layers (constants, entry point, interfaces, application, domain, infrastructure); the import direction is checked in CI
 - No literals in the code, everything through constants; no duplicated code
 - Security and performance first: validated inputs, configuration for administrators only, drawing only in the backend
-- **Every code change is logged in [docs/CODE_DOKU.md](CODE_DOKU.md)**; the README is updated for visible changes
+- The README is updated for visible changes; the code is documented with CodeSkimr (see below)
 
 Commands:
 
@@ -27,23 +27,20 @@ cd e2e && npm ci && npx playwright install chromium && HA_URL=http://localhost:8
 
 # Regenerate the README screenshots (a fresh HA instance with the integration is running on :8123, English UI)
 cd e2e && npm ci && HA_LANGUAGE=en SHOT_DIR=../docs/screenshots npm run screenshots
-
-# Generate the code documentation (code-doku/index.html) and check thresholds
-python3 docs/code-doku/generate.py --check
 ```
 
 ## Continuous integration
 
 Pull requests and `main` run the jobs `hassfest`, `HACS validation`, `lint`, `typecheck`, `architecture`
 (import direction, duplicates), `test-backend`, `test-frontend`, `build-frontend` (incl. bundle budget), `e2e` (Playwright against a real Home Assistant), `audit` and
-`docs-check` (code, tools, e2e tests or workflows changed ⇒ `docs/CODE_DOKU.md` has a new change-log row; versions and the module table are consistent) and `code-doku` (the generator runs, thresholds from `docs/CODE_DOKU.md` §1.1 are met). A weekly `Audit` workflow checks the npm and pip dependencies for new advisories. Dependabot keeps pip, npm and GitHub Actions up to date.
+`docs-check` (all version numbers match the manifest). A weekly `Audit` workflow checks the npm and pip dependencies for new advisories. Dependabot keeps pip, npm and GitHub Actions up to date.
 
 Please report security vulnerabilities confidentially, see [SECURITY.md](../SECURITY.md).
 
 
 ## CodeSkimr layers
 
-`.codeskimr.toml` in the repository root defines the layers for CodeSkimr (Python backend and TypeScript panel). They mirror the layers of `docs/CODE_DOKU.md` §2 and the `import-linter` and `eslint-plugin-boundaries` rules. Layers only apply to folder projects in CodeSkimr (not to git projects). After a change: rescan the folder and run `check_rules`; violations are reported, not fixed by loosening `may_use`. Keep the file in sync when a package is added, renamed or moved.
+`.codeskimr.toml` in the repository root defines the layers for CodeSkimr (Python backend and TypeScript panel). They mirror the `import-linter` and `eslint-plugin-boundaries` rules. Layers only apply to folder projects in CodeSkimr (not to git projects). After a change: rescan the folder and run `check_rules`; violations are reported, not fixed by loosening `may_use`. Keep the file in sync when a package is added, renamed or moved.
 
 ### Convention check
 
@@ -61,8 +58,8 @@ CodeSkimr (1.1.0-rc.9) has no setting for the following, so these findings are e
 
 1. Raise the version in all places, via pull request to `main`: `custom_components/task_wheel/manifest.json`,
    `pyproject.toml`, `frontend/package.json` and `e2e/package.json` (each with its `package-lock.json`, root package
-   and top-level `version`), and the "Code-Version" in the header of `docs/CODE_DOKU.md`; add an entry to `CHANGELOG.md`
-   and to the change log of `docs/CODE_DOKU.md`. `python3 tools/check_docs_consistency.py` (CI job `docs-check`) fails if
+   and top-level `version`); add an entry to `CHANGELOG.md`.
+   `python3 tools/check_versions.py` (CI job `docs-check`) fails if
    the versions differ.
 2. Wait until the CI of the merge commit on `main` is green, then set the tag: `git tag v0.9.4 && git push origin v0.9.4`,
    or enter the tag on GitHub under *Actions → Release → Run workflow* (the workflow creates it at the state of `main`)

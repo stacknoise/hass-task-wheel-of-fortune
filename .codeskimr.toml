@@ -11,7 +11,7 @@
 test_folders = ["tests", "benches", "e2e"]
 
 # ---------- Backend (Python, custom_components/task_wheel) ----------
-# Entspricht den Schichten in docs/CODE_DOKU.md §2. Die Laufzeitdaten (runtime, entry_lookup) sind eine
+# Entspricht den Schichten der import-linter-Regeln. Die Laufzeitdaten (runtime, entry_lookup) sind eine
 # eigene Schicht, weil Schnittstellen sie nutzen und der Einstieg sie aufbaut (sonst Zyklus Einstieg <-> Schnittstellen).
 
 [[layers]]
