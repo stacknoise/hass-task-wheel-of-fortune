@@ -107,7 +107,7 @@ Everything is listed in the [reference](docs/REFERENCE.md).
 | [Reference](docs/REFERENCE.md) | Services, events, notifications, entities, panel, WebSocket API |
 | [Development](docs/DEVELOPMENT.md) | Build, test, release, continuous integration |
 | [Changelog](CHANGELOG.md) | What changed in which version |
-| [Concept](docs/KONZEPT.md) and [code documentation](docs/CODE_DOKU.md) | Architecture, code metrics and change log (in German) |
+| [Concept](docs/KONZEPT.md) | Architecture and design decisions (in German) |
 
 Found a bug or have an idea? Open an [issue](https://github.com/stacknoise/hass-task-wheel-of-fortune/issues).
 Please report security problems confidentially, see [SECURITY.md](SECURITY.md).

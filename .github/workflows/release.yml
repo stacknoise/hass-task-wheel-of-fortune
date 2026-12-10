@@ -23,7 +23,7 @@ env:
   ARCHIVE: task_wheel.zip
   # Jobs aus ci.yml, die auf dem Release-Commit erfolgreich sein müssen (`audit` bewusst nicht: neue
   # Advisories sollen kein Release für unveränderten Code blockieren)
-  REQUIRED_CHECKS: "lint typecheck architecture test-backend test-frontend build-frontend e2e docs-check code-doku"
+  REQUIRED_CHECKS: "lint typecheck architecture test-backend test-frontend build-frontend e2e docs-check"
   CI_WAIT_ATTEMPTS: "90"
   CI_WAIT_SECONDS: "30"
 jobs:

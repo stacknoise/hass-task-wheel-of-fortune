@@ -1,4 +1,4 @@
-// Prüft die gzip-Größe des Panel-Bundles gegen das Budget (siehe docs/CODE_DOKU.md §1.1).
+// Prüft die gzip-Größe des Panel-Bundles gegen das Budget.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
