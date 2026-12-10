@@ -6,6 +6,7 @@ import type {
   EntryMode,
   IntervalUnit,
   Load,
+  PRESENT_ONCE_KIND,
 } from '../constants/index.ts';
 
 export interface OnceAbsenceWire {
@@ -36,8 +37,18 @@ export interface RecurringAbsenceWire {
   readonly end: string | null;
 }
 
-export type AbsenceWire =
+/** Ausnahme: an diesen Tagen anwesend, trotz jeder Abwesenheit. */
+export interface PresentOnceWire {
+  readonly kind: typeof PRESENT_ONCE_KIND;
+  readonly start: string;
+  readonly end: string;
+}
+
+/** Abwesenheitsregel (ohne Ausnahme). */
+export type AbsenceRuleWire =
   OnceAbsenceWire | WeeklyDaysAbsenceWire | WeekRhythmAbsenceWire | RecurringAbsenceWire;
+
+export type AbsenceWire = AbsenceRuleWire | PresentOnceWire;
 
 export interface PersonWire {
   readonly id: string;

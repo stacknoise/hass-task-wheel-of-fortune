@@ -59,6 +59,9 @@ export const FORM_LIMITS = {
 export const ABSENCE_KINDS = ['once', 'weekly_days', 'week_rhythm', 'recurring'] as const;
 export type AbsenceKind = (typeof ABSENCE_KINDS)[number];
 
+/** Art der Ausnahme-Anwesenheit (hebt Abwesenheiten auf); steht in derselben Liste, aber in einem eigenen Bereich. */
+export const PRESENT_ONCE_KIND = 'present_once';
+
 /** Einheiten des Intervalls zwischen zwei Auslosungen (wie `IntervalUnit` im Backend). */
 export const INTERVAL_UNITS = ['hour', 'day', 'week'] as const;
 export type IntervalUnit = (typeof INTERVAL_UNITS)[number];

@@ -132,10 +132,33 @@ class RecurringAbsence(KindModel):
         ensure(self.end is None or self.start <= self.end, "end", ERR_ORDER)
 
 
-type AbsenceConfig = OnceAbsence | WeeklyDaysAbsence | WeekRhythmAbsence | RecurringAbsence
+@dataclass(slots=True, frozen=True, kw_only=True)
+class PresentOnceException(KindModel):
+    """Einmalige Ausnahme-Anwesenheit von `start` bis `end` (einschließlich).
+
+    Hebt jede Abwesenheit an diesen Tagen auf; sie ist keine Abwesenheitsregel, liegt aber in
+    derselben Liste (`Person.absences`), damit Speicher und Leitung unverändert bleiben.
+    """
+
+    kind: ClassVar[AbsenceKind] = AbsenceKind.PRESENT_ONCE
+    start: dt.date = spec(to_date)
+    end: dt.date = spec(to_date)
+
+    def __post_init__(self) -> None:
+        """Prüft, dass das Ende nicht vor dem Beginn liegt."""
+        ensure(self.start <= self.end, "end", ERR_ORDER)
+
+    def covers(self, day: dt.date) -> bool:
+        """Liefert `True`, wenn `day` im Zeitraum der Ausnahme liegt."""
+        return self.start <= day <= self.end
+
+
+type AbsenceConfig = (
+    OnceAbsence | WeeklyDaysAbsence | WeekRhythmAbsence | RecurringAbsence | PresentOnceException
+)
 
 ABSENCE_REGISTRY: Mapping[str, type[AbsenceConfig]] = registry_of(
-    OnceAbsence, WeeklyDaysAbsence, WeekRhythmAbsence, RecurringAbsence
+    OnceAbsence, WeeklyDaysAbsence, WeekRhythmAbsence, RecurringAbsence, PresentOnceException
 )
 decode_absence: Decoder[AbsenceConfig] = kind_model(ABSENCE_REGISTRY)
 

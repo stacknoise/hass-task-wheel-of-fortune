@@ -1,12 +1,15 @@
 export { StoreController, storeContext } from './context.ts';
-export { dayOf, fromLocalInput, localInput } from './dates.ts';
+export { addDays, dayOf, fromLocalInput, localInput, mondayOf } from './dates.ts';
+export { activeExceptions, isException, newException, toggleExceptionDay } from './exceptions.ts';
 export { applyCollectionDelta, applyDelta } from './delta.ts';
 export { ABSENCE_BUILDERS, INTERVAL_DEFAULT, defaultStart, newEntry } from './factories.ts';
 export { LiveLoad, RevisionTracker, assignmentRevision } from './revision.ts';
 export { Store } from './store.ts';
 export type { LoadStatus, StoreState } from './store.ts';
 export type {
+  AbsenceRuleWire,
   AbsenceWire,
+  PresentOnceWire,
   ApiFailure,
   EntryWire,
   IntervalWire,

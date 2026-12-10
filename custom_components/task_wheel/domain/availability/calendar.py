@@ -13,7 +13,7 @@ from ...const.limits import (
     PREVIEW_WEEKS_MIN,
     WEEKDAY_COUNT,
 )
-from ..models import AbsenceConfig, Person
+from ..models import AbsenceConfig, Person, PresentOnceException
 from ..validation import ensure, ensure_range
 from .factory import AvailabilityRuleFactory
 from .rule import AvailabilityRule
@@ -32,9 +32,13 @@ class DayPresence:
 
 @dataclass(slots=True, frozen=True)
 class PersonAvailability:
-    """Eine Person ist an einem Tag anwesend, wenn **keine** ihrer Regeln sie abwesend meldet."""
+    """Anwesend ist eine Person an einem Tag, wenn **keine** Regel sie abwesend meldet.
+
+    Eine Ausnahme-Anwesenheit hebt jede Abwesenheit an ihren Tagen auf.
+    """
 
     rules: Sequence[AvailabilityRule]
+    exceptions: Sequence[PresentOnceException] = ()
     # Merkt sich je Fenster, ob jemand anwesend ist (viele Aufgaben fragen dasselbe Fenster ab).
     _window_cache: dict[tuple[dt.date, dt.date], bool] = field(
         default_factory=dict, init=False, repr=False, compare=False
@@ -55,12 +59,19 @@ class PersonAvailability:
     def of_rules(
         cls, absences: Sequence[AbsenceConfig], factory: AvailabilityRuleFactory | None = None
     ) -> "PersonAvailability":
-        """Baut die Anwesenheit aus Abwesenheitsregeln, die noch zu keiner Person gehören."""
-        return cls((factory or AvailabilityRuleFactory()).create_all(absences))
+        """Baut die Anwesenheit aus Abwesenheitsregeln, die noch zu keiner Person gehören.
+
+        Ausnahme-Anwesenheiten werden von den Abwesenheitsregeln getrennt.
+        """
+        exceptions = tuple(item for item in absences if isinstance(item, PresentOnceException))
+        rules = tuple(item for item in absences if not isinstance(item, PresentOnceException))
+        return cls((factory or AvailabilityRuleFactory()).create_all(rules), exceptions)
 
     def is_present(self, day: dt.date) -> bool:
         """Anwesend am Tag `day`."""
-        return all(rule.is_present(day) for rule in self.rules)
+        return any(item.covers(day) for item in self.exceptions) or all(
+            rule.is_present(day) for rule in self.rules
+        )
 
     def days(self, start: dt.date, end: dt.date) -> Iterator[DayPresence]:
         """Liefert die Anwesenheit je Tag von `start` bis `end` (einschließlich).

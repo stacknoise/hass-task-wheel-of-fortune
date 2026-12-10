@@ -124,9 +124,29 @@ describe('Formularbausteine', () => {
     expect(seen).toEqual(['x']);
   });
 
+  it('Wochenvorschau: Tage antippbar, Ausnahmen markiert', async () => {
+    const preview = await mount(FORM_TAGS.weekPreview, {
+      language: 'de',
+      start: '2026-12-07',
+      tappable: true,
+      present: [true, false, true, true],
+      exceptions: [false, false, true, false],
+    });
+    const seen = changes(preview);
+    const days = [
+      ...(preview.shadowRoot?.querySelectorAll('button.day') ?? []),
+    ] as HTMLButtonElement[];
+    expect(days.map((day) => day.disabled)).toEqual([true, false, false, true]);
+    expect(days[2]?.classList.contains('exception')).toBe(true);
+    expect(days[0]?.textContent.trim()).toBe('7');
+    days[1]?.click();
+    expect(seen).toEqual(['2026-12-08']);
+  });
+
   it('Wochenvorschau zeigt ihre Werte', async () => {
     const preview = await mount(FORM_TAGS.weekPreview, { language: 'de', present: [true, false] });
     expect(preview.shadowRoot?.querySelectorAll('.day.absent')).toHaveLength(1);
+    expect(preview.shadowRoot?.querySelectorAll('button.day:not(.tap)')).toHaveLength(2);
     expect(preview.shadowRoot?.textContent).toContain('Mo');
   });
 });
@@ -161,6 +181,68 @@ describe('Editoren', () => {
     say(part(editor, '.rule > tw-select'), '2');
     (editor.shadowRoot?.querySelector('.head button') as HTMLButtonElement).click();
     expect(seen.at(-1)).toEqual([]);
+  });
+
+  it('Ausnahmen: Chips, Hinzufügen, Entfernen, abgelaufene ausgeblendet; Vorschau antippbar', async () => {
+    const editor = await mount(FORM_TAGS.absenceEditor, {
+      language: 'de',
+      today: '2026-12-10',
+      present: [true, true, true, true, false, true, true],
+      value: [
+        { kind: 'weekly_days', weekdays: [4] },
+        { kind: 'present_once', start: '2026-12-01', end: '2026-12-02' },
+        { kind: 'present_once', start: '2026-12-18', end: '2026-12-18' },
+      ],
+    });
+    const seen = changes(editor);
+    expect(editor.shadowRoot?.querySelectorAll('.rule')).toHaveLength(1);
+    expect(editor.shadowRoot?.querySelectorAll('.exception')).toHaveLength(1);
+
+    (editor.shadowRoot?.querySelector('.exception button') as HTMLButtonElement).click();
+    expect(seen.at(-1)).toEqual([
+      { kind: 'weekly_days', weekdays: [4] },
+      { kind: 'present_once', start: '2026-12-01', end: '2026-12-02' },
+    ]);
+
+    const add = [...(editor.shadowRoot?.querySelectorAll('.exceptions .actions button') ?? [])][0];
+    (add as HTMLButtonElement).click();
+    await editor.updateComplete;
+    const [from, to] = [
+      ...(editor.shadowRoot?.querySelectorAll('.exceptions tw-field') ?? []),
+    ] as El[];
+    say(from as El, '2026-12-24');
+    await editor.updateComplete;
+    say(to as El, '2026-12-26');
+    await editor.updateComplete;
+    const apply = editor.shadowRoot?.querySelector(
+      '.exceptions .actions button',
+    ) as HTMLButtonElement;
+    apply.click();
+    expect(seen.at(-1)).toContainEqual({
+      kind: 'present_once',
+      start: '2026-12-24',
+      end: '2026-12-26',
+    });
+    await editor.updateComplete;
+    expect(editor.shadowRoot?.querySelector('.exceptions tw-field')).toBeNull();
+
+    (editor.shadowRoot?.querySelector('.exceptions .actions button') as HTMLButtonElement).click();
+    await editor.updateComplete;
+    const cancel = [
+      ...(editor.shadowRoot?.querySelectorAll('.exceptions .actions button') ?? []),
+    ][1];
+    (cancel as HTMLButtonElement).click();
+    await editor.updateComplete;
+    expect(editor.shadowRoot?.querySelector('.exceptions tw-field')).toBeNull();
+
+    const preview = part(editor, 'tw-week-preview') as El & { exceptions: boolean[] };
+    expect(preview.exceptions).toEqual([false, false, false, false, false, false, false]);
+    say(preview, '2026-12-11');
+    expect(seen.at(-1)).toContainEqual({
+      kind: 'present_once',
+      start: '2026-12-11',
+      end: '2026-12-11',
+    });
   });
 
   it('Abwesenheit: Wochentage', async () => {

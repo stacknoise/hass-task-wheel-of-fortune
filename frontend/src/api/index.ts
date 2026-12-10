@@ -28,7 +28,9 @@ export type {
   WireSegment,
 } from './types.ts';
 export type {
+  AbsenceRuleWire,
   AbsenceWire,
+  PresentOnceWire,
   EntryWire,
   IntervalWire,
   PersonWire,

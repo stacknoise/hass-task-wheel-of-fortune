@@ -29,3 +29,18 @@ export function fromLocalInput(value: string): string {
   const moment = new Date(value);
   return Number.isNaN(moment.getTime()) ? '' : moment.toISOString();
 }
+
+const MS_PER_DAY = 86_400_000;
+const WEEK_LENGTH = 7;
+const SUNDAY_JS = 0;
+
+/** Der Kalendertag `days` Tage nach (oder vor) `day` (`JJJJ-MM-TT`), unabhängig von Zeitzone und Sommerzeit. */
+export function addDays(day: string, days: number): string {
+  return dayOf(new Date(Date.parse(`${day}T00:00:00Z`) + days * MS_PER_DAY).toISOString());
+}
+
+/** Montag der Woche von `day` (`JJJJ-MM-TT`). */
+export function mondayOf(day: string): string {
+  const weekday = new Date(`${day}T00:00:00Z`).getUTCDay();
+  return addDays(day, -((weekday === SUNDAY_JS ? WEEK_LENGTH : weekday) - 1));
+}

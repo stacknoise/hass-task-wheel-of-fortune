@@ -60,8 +60,8 @@ RESOURCES: Final = (
         KEY_PERSON,
         WS_FIELD_PERSON_ID,
         Person,
-        lambda r, fields: r.data.configuration.create_person(fields),
-        lambda r, ident, fields: r.data.configuration.update_person(ident, fields),
+        lambda r, fields: r.data.configuration.create_person(fields, r.now.date()),
+        lambda r, ident, fields: r.data.configuration.update_person(ident, fields, r.now.date()),
         lambda r, ident: r.data.configuration.delete_person(ident),
     ),
     Resource(
