@@ -12,7 +12,11 @@ from custom_components.task_wheel.const.limits import (
     SLUG_PATTERN,
 )
 from custom_components.task_wheel.domain.errors import NotFoundError, ValidationError
-from custom_components.task_wheel.domain.models import OnceAbsence, WeeklyDaysAbsence
+from custom_components.task_wheel.domain.models import (
+    OnceAbsence,
+    PresentOnceException,
+    WeeklyDaysAbsence,
+)
 
 from ..websocket.harness import Api
 
@@ -71,3 +75,16 @@ def test_add_absence_rejects_unknown_person_wrong_order_and_too_many() -> None:
         api.data.configuration.add_absence("p1", TODAY + number * DAY, TODAY + number * DAY, TODAY)
     with pytest.raises(ValidationError):
         api.data.configuration.add_absence("p1", TODAY, TODAY, TODAY)
+
+
+def test_update_person_drops_expired_presence_exceptions_only() -> None:
+    api = Api()
+    expired = PresentOnceException(start=TODAY - 3 * DAY, end=TODAY - DAY)
+    running = PresentOnceException(start=TODAY - DAY, end=TODAY)
+    kept = OnceAbsence(start=TODAY - 9 * DAY, end=TODAY - 8 * DAY)
+    fields = {"absences": [item.to_dict() for item in (expired, running, kept)]}
+    person = api.data.configuration.update_person("p1", fields, TODAY)
+    assert person.absences == (running, kept)
+    assert api.config.persons["p1"] == person
+    # ohne Datum bleibt alles unverändert
+    assert len(api.data.configuration.update_person("p1", fields).absences) == 3

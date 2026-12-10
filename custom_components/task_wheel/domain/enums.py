@@ -42,6 +42,7 @@ class AbsenceKind(StrEnum):
     WEEKLY_DAYS = "weekly_days"
     WEEK_RHYTHM = "week_rhythm"
     RECURRING = "recurring"
+    PRESENT_ONCE = "present_once"
 
 
 class IntervalUnit(StrEnum):

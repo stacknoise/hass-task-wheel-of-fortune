@@ -29,7 +29,16 @@ from ..const.limits import (
     SLUG_MAX_LENGTH,
 )
 from ..domain.errors import InUseError, NotFoundError, ValidationError
-from ..domain.models import Interval, OnceAbsence, Person, Schedule, ScheduleEntry, Settings, Task
+from ..domain.models import (
+    Interval,
+    OnceAbsence,
+    Person,
+    PresentOnceException,
+    Schedule,
+    ScheduleEntry,
+    Settings,
+    Task,
+)
 from ..domain.plan.preview import PlanPreview, evaluate_plan
 from ..domain.types import PersonId, ScheduleId, TaskId
 from ..domain.validation import ensure_range, ensure_size, ensure_unique
@@ -88,6 +97,18 @@ def unique_slug(base: str, taken: Iterable[str]) -> str:
     return candidate
 
 
+def _without_expired_exceptions(person: Person, today: dt.date | None) -> Person:
+    """Entfernt Ausnahme-Anwesenheiten, die vor `today` geendet haben (ohne `today` unverändert)."""
+    if today is None:
+        return person
+    kept = tuple(
+        item
+        for item in person.absences
+        if not (isinstance(item, PresentOnceException) and item.end < today)
+    )
+    return person if len(kept) == len(person.absences) else replace(person, absences=kept)
+
+
 class ConfigService:
     """Legt Elemente an, ändert und löscht sie; Zeitpläne laufen über `ScheduleService`."""
 
@@ -111,18 +132,24 @@ class ConfigService:
 
     # --- Personen -------------------------------------------------------------------------
 
-    def create_person(self, fields: Fields) -> Person:
+    def create_person(self, fields: Fields, today: dt.date | None = None) -> Person:
         """Legt eine Person an (Kennung und Kurzname vergibt der Dienst, falls nötig)."""
-        person = Person.from_dict(self._with_identity(fields, self._config.persons.values()))
+        person = _without_expired_exceptions(
+            Person.from_dict(self._with_identity(fields, self._config.persons.values())), today
+        )
         self._ensure_slug_free(person, self._config.persons.values())
         self._check_target(person.notify_target)
         self._config.put_person(person)
         return person
 
-    def update_person(self, person_id: PersonId, fields: Fields) -> Person:
-        """Ändert die genannten Felder einer Person."""
+    def update_person(
+        self, person_id: PersonId, fields: Fields, today: dt.date | None = None
+    ) -> Person:
+        """Ändert Felder einer Person; abgelaufene Ausnahme-Anwesenheiten entfallen."""
         current = _require(self._config.persons, person_id, RESOURCE_PERSON)
-        person = Person.from_dict({**current.to_dict(), **fields})
+        person = _without_expired_exceptions(
+            Person.from_dict({**current.to_dict(), **fields}), today
+        )
         self._ensure_slug_free(person, self._config.persons.values())
         if person.notify_target != current.notify_target:
             self._check_target(person.notify_target)
@@ -132,7 +159,7 @@ class ConfigService:
     def add_absence(
         self, person_id: PersonId, start: dt.date, end: dt.date, today: dt.date
     ) -> Person:
-        """Fügt eine einmalige Abwesenheit hinzu; vergangene einmalige entfallen (Obergrenze).
+        """Fügt eine einmalige Abwesenheit hinzu; vergangene einmalige Einträge entfallen.
 
         Raises:
             NotFoundError: Die Person gibt es nicht.
@@ -142,7 +169,7 @@ class ConfigService:
         kept = tuple(
             item
             for item in current.absences
-            if not (isinstance(item, OnceAbsence) and item.end < today)
+            if not (isinstance(item, OnceAbsence | PresentOnceException) and item.end < today)
         )
         person = replace(current, absences=(*kept, OnceAbsence(start=start, end=end)))
         self._config.put_person(person)

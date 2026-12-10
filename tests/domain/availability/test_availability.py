@@ -14,9 +14,11 @@ from custom_components.task_wheel.domain.availability import (
 from custom_components.task_wheel.domain.errors import UnknownKindError, ValidationError
 from custom_components.task_wheel.domain.models import (
     OnceAbsence,
+    PresentOnceException,
     RecurringAbsence,
     WeeklyDaysAbsence,
     WeekRhythmAbsence,
+    decode_absence,
 )
 from tests.domain.factories import person
 
@@ -200,3 +202,28 @@ def test_present_day_count_is_cached_per_window() -> None:
     made = len(calls)
     assert availability.present_day_count(*window) == 6
     assert len(calls) == made
+
+
+def test_present_once_exception_overrides_every_absence_on_its_days() -> None:
+    exception = PresentOnceException(start=D(2026, 11, 13), end=D(2026, 11, 14))
+    availability = PersonAvailability.of_rules(
+        (
+            WeeklyDaysAbsence(weekdays=frozenset({FRIDAY, 5})),
+            OnceAbsence(start=D(2026, 11, 1), end=D(2026, 11, 30)),
+            exception,
+        )
+    )
+    assert availability.exceptions == (exception,)
+    assert len(availability.rules) == 2
+    assert availability.is_present(D(2026, 11, 13))  # Ausnahme gewinnt, Freitag
+    assert availability.is_present(D(2026, 11, 14))
+    assert not availability.is_present(D(2026, 11, 20))  # nächster Freitag bleibt abwesend
+    assert availability.present_in_window(D(2026, 11, 9), D(2026, 11, 12)) is False
+    assert availability.present_in_window(D(2026, 11, 9), D(2026, 11, 13))
+
+
+def test_present_once_exception_validates_order_and_round_trips() -> None:
+    with pytest.raises(ValidationError):
+        PresentOnceException(start=D(2026, 11, 14), end=D(2026, 11, 13))
+    item = PresentOnceException(start=D(2026, 11, 13), end=D(2026, 11, 13))
+    assert decode_absence(item.to_dict()) == item
