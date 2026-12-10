@@ -9,7 +9,7 @@ statistics. This is **not** "everyone gets the same amount", but the share that 
 **Calculation**
 
 1. A person's capacity = load capacity (full 1.0 · half 0.5 · paused 0) × number of days present in the period.
-   Absences (one-off, fixed weekdays, weekly rhythm, recurring) reduce the days.
+   Absences (one-off, fixed weekdays, weekly rhythm, recurring) reduce the days; a one-off presence exception cancels every absence on its days.
 2. Fair share = total points of all people × the person's capacity ÷ sum of all capacities.
 3. Points of an assignment: completed on time counts in full; late and missed ("Stays undone" included) count with the
    factor from the settings (default: late 1.0, missed 0). Open and swapped assignments do not count in the statistics

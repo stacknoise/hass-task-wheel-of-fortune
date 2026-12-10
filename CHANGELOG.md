@@ -5,6 +5,8 @@ Die Release-Notizen auf GitHub werden zusätzlich aus den Pull Requests erzeugt 
 
 ## [Unveröffentlicht]
 
+- **Neu:** Ausnahme-Anwesenheit. Im Dialog „Person bearbeiten“ gibt es unter den Abwesenheiten den Bereich „Ausnahmen“: ein einzelner Tag oder ein Zeitraum, an dem die Person trotz jeder Abwesenheit (auch wiederkehrender) anwesend ist. Schnellster Weg: einen schraffierten Tag in der Wochenvorschau antippen, nochmal antippen nimmt es zurück. Die Auslosung (Tag der Auslosung), die Machbarkeitsprüfung, der Tausch und die Statistik nutzen dieselbe Anwesenheit. Vergangene Ausnahmen verschwinden von selbst (beim Speichern der Person entfernt). Gespeichert wird sie als Eintrag der Art `present_once` in der Liste der Abwesenheiten; bestehende Daten laden unverändert
+
 ## [0.9.4] – 2026-12-01
 
 - Behoben: Die Statistik „Dieser Monat“ zeigte am Monatsersten (noch ohne Zuteilungen) nur den Kasten „Soll/Ist“ und sonst nichts. Die Ansicht ist jetzt immer vollständig (Kennzahlen, Punkte, Wochenverlauf, Matrix, Auszeichnungen); der Hinweis „Noch keine Zuteilungen“ steht oben

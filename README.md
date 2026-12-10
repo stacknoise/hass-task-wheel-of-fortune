@@ -80,7 +80,7 @@ and restart Home Assistant.
 
 ## Quick start
 
-1. **People:** add everyone who takes part. Choose a color for the wheel and a load capacity (full, half or paused), and enter absences if there are any.
+1. **People:** add everyone who takes part. Choose a color for the wheel and a load capacity (full, half or paused), and enter absences if there are any. If someone is away on a regular basis but comes in for once, add an **exception** (a day or a period) below the absences, or tap a hatched day in the week preview.
 2. **Tasks:** add your chores with the people who may do them, and points for the effort.
 3. **Schedule:** create a schedule: valid from a date and time, drawn every n hours, days or weeks, automatically or by hand. Choose its tasks and animations and say for each task how often it should come up in one run (a run lasts 30 days by default): "at least n times per run" or "in every draw". The editor shows how many tasks fit and warns about overload and gaps. A task stays assigned until the next draw.
 4. **Draw:** open the *Draw* tab, press start and watch: a manual draw always takes the next open period of the schedule. Or let the schedule draw by itself and tell everyone with a push message.
