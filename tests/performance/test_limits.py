@@ -1,7 +1,8 @@
 """Lasttest an den Obergrenzen (AP-18): Laufzeit der wichtigsten Abläufe mit vollem Bestand.
 
-Die Grenzen sind absichtlich großzügig (etwa das Fünf- bis Zehnfache der gemessenen Werte), damit langsame CI-Rechner nicht scheitern; sie fangen quadratisches
-Verhalten und versehentliche Durchläufe über den ganzen Verlauf ab.
+Die Grenzen sind absichtlich großzügig (etwa das Fünf- bis Zehnfache der gemessenen
+Werte), damit langsame CI-Rechner nicht scheitern; sie fangen quadratisches Verhalten
+und versehentliche Durchläufe über den ganzen Verlauf ab.
 """
 
 import datetime as dt
