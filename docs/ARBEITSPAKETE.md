@@ -9,9 +9,8 @@ Jedes Paket gilt erst als fertig, wenn die **gemeinsame Definition of Done** erf
 
 - ruff, mypy `--strict`, ESLint, TypeScript `strict` ohne Fehler; keine neuen Literale außerhalb der Konstanten
 - Importrichtung (import-linter / eslint-plugin-boundaries) und Duplikatprüfung grün
-- Tests für neue Logik; Ziel: Domäne ≥ 95 % Zeilenabdeckung, Rest ≥ 85 %. Die CI erzwingt nur die globalen 85 % (pytest und Vitest); die Domänen-Zielmarke ist ein Richtwert für Reviews (CODE_DOKU.md §1.1)
-- Komplexität je Funktion ≤ 8 (ruff `C901`); Wartbarkeitsindex je Modul nicht rot (< 35), Ziel ≥ 55 (grün); gelbe Werte sind erlaubt, sollten aber bei der nächsten Änderung der Datei sinken (siehe CODE_DOKU.md §1.1)
-- **Änderungsprotokoll in CODE_DOKU.md ergänzt** (neue Zeile oben in §4; die CI prüft das für Code, `tools/`, E2E-Tests und Workflows), Generator gelaufen, Metriken/Abhängigkeiten aktuell
+- Tests für neue Logik; Ziel: Domäne ≥ 95 % Zeilenabdeckung, Rest ≥ 85 %. Die CI erzwingt nur die globalen 85 % (pytest und Vitest); die Domänen-Zielmarke ist ein Richtwert für Reviews
+- Komplexität je Funktion ≤ 8 (ruff `C901`); Wartbarkeitsindex je Modul nicht rot (< 35), Ziel ≥ 55 (grün); gelbe Werte sind erlaubt, sollten aber bei der nächsten Änderung der Datei sinken
 - README angepasst, wenn sich Verhalten, Dienste, Entitäten oder Installation ändern
 
 ## Übersicht und Reihenfolge
@@ -80,21 +79,14 @@ Parallelisierbar: AP-04/05 nach AP-02; AP-11/12/13 nach AP-09; AP-15/16/17 nach 
 - `custom_components/task_wheel/` mit `manifest.json` (Domain, Version, `config_flow: true`, `iot_class: calculated`, `dependencies: [http, frontend, panel_custom, websocket_api]`), `hacs.json`
 - `pyproject.toml`: ruff (`target-version = py313`, Regelsätze inkl. `UP`, `PLR2004`, `C901`, `S`), mypy strict, pytest, coverage, import-linter-Verträge für die Schichten
 - `frontend/`: `package.json` (gepinnte Versionen), TypeScript strict, ESLint (typescript-eslint strict, `no-magic-numbers`, boundaries), Prettier, Vitest, Vite-Build nach `custom_components/task_wheel/frontend/dist/` mit Inhalts-Hash
-- GitHub Actions: hassfest, HACS-Validierung, Lint, Typprüfung, Tests, Frontend-Build, Bundle-Budget, Duplikatprüfung, `npm audit`, Prüfung „Code geändert ⇒ CODE_DOKU.md geändert“
+- GitHub Actions: hassfest, HACS-Validierung, Lint, Typprüfung, Tests, Frontend-Build, Bundle-Budget, Duplikatprüfung, `npm audit`, Versionsprüfung
 - Dependabot für pip/npm/Actions
 
 **Fertig, wenn:** Integration lässt sich in einer Test-HA-Instanz hinzufügen und wieder entfernen; CI ist grün.
 
-## AP-01 · Code-Doku-Generator (M)
+## AP-01 · Code-Doku-Generator (M) – entfallen
 
-**Ziel:** Code-Dokumentation nach Vorlage der bestehenden Code-Dokus (Energy Card, Test Data Creator).
-
-- `docs/code-doku/generate.py`: Python über `ast`, TypeScript über einen Token-Scanner; je Typ/Modul/Methode: LOC, zyklomatische Komplexität, Wartbarkeitsindex, Ca/Ce, Instabilität, „Test nennt Typ“, Signatur, Docstring, Zeilenbereich, Schicht
-- `docs/code-doku/template.html`: Ansicht „Explorer“ (Schichten → Module → Typen → Methoden mit Quelltext) und „Abhängigkeiten“ (Karte)
-- Ausgabe `docs/code-doku/index.html`, veröffentlicht als Artefakt „Task Wheel Code-Dokumentation“
-- `--check`-Modus für CI: Schwellwerte aus CODE_DOKU.md, Abweichung ⇒ Fehler
-
-**Fertig, wenn:** Generator läuft auf dem Gerüst, Seite zeigt alle Schichten, CI nutzt `--check`.
+Der Generator samt `CODE_DOKU.md` wurde am 2026-12-10 entfernt. Als Dokumentations- und Analysetool dient CodeSkimr (`.codeskimr.toml`).
 
 ## AP-02 · Konstanten und Domänenmodell (M)
 
@@ -224,7 +216,7 @@ Parallelisierbar: AP-04/05 nach AP-02; AP-11/12/13 nach AP-09; AP-15/16/17 nach 
 - Performance: Messung Rundenlaufzeit, Panel-Ladezeit, Bundle-Budget; Lasttest mit Obergrenzen
 - End-to-End-Test mit Playwright gegen eine HA-Testinstanz (Auslosung, Erledigen, Tausch)
 
-**Fertig, wenn:** Keine offenen Befunde der Stufe hoch/mittel; Messwerte in CODE_DOKU.md eingetragen.
+**Fertig, wenn:** Keine offenen Befunde der Stufe hoch/mittel.
 
 ## AP-19 · Release über HACS (S)
 
@@ -238,7 +230,7 @@ Parallelisierbar: AP-04/05 nach AP-02; AP-11/12/13 nach AP-09; AP-15/16/17 nach 
 
 ## Nachträge nach AP-19 (Version 0.9.4 ergänzt)
 
-Nach dem ersten Release kamen Änderungen auf Zuruf, ohne eigenes Arbeitspaket. Details je Änderung stehen im Änderungsprotokoll in [CODE_DOKU.md](CODE_DOKU.md) §4.
+Nach dem ersten Release kamen Änderungen auf Zuruf, ohne eigenes Arbeitspaket. Details je Änderung stehen in `CHANGELOG.md` und in der Git-Historie.
 
 | PR | Inhalt |
 |---|---|

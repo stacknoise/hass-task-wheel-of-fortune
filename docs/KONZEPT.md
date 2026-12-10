@@ -3,8 +3,7 @@
 Stand: 2026-11-05 (Version 0.9.4) · Status: **Abgestimmt** (Pattern und Annahmen §11 bestätigt) · Grundlage: UI-Mockups in `mockups/` (PR #1)
 
 Dieses Dokument beschreibt Architektur, Datenmodell, Algorithmen, Schnittstellen und Qualitätsregeln der
-Erweiterung. Die Umsetzung ist in [ARBEITSPAKETE.md](ARBEITSPAKETE.md) geschnitten, der Code selbst wird in
-[CODE_DOKU.md](CODE_DOKU.md) mit Metriken und Abhängigkeiten erfasst.
+Erweiterung. Die Umsetzung ist in [ARBEITSPAKETE.md](ARBEITSPAKETE.md) geschnitten; als Dokumentations- und Analysewerkzeug für den Code dient CodeSkimr (`.codeskimr.toml`).
 
 ---
 
@@ -112,8 +111,7 @@ Schlüssel, unbekannte Arten werfen eine eigene Ausnahme.
 
 ### 3.3 Verzeichnisstruktur
 
-Nur Pakete und Schlüsseldateien; die vollständige Modulliste mit Verantwortung steht in
-[CODE_DOKU.md](CODE_DOKU.md) §3.
+Nur Pakete und Schlüsseldateien.
 
 ```text
 custom_components/task_wheel/
@@ -166,7 +164,7 @@ frontend/                    # Quellcode des Panels
 ├── vite.config.ts
 └── package.json
 
-docs/                        # Konzept, Arbeitspakete, Code-Doku (+ Generator)
+docs/                        # Konzept, Arbeitspakete, Fairness, Referenz, Entwicklung
 tests/                       # backend (pytest) – frontend-Tests liegen unter frontend/src/**/*.test.ts
 e2e/                         # Playwright gegen eine echte Home-Assistant-Instanz
 ```
@@ -481,8 +479,7 @@ Befunde der Stufe hoch oder mittel: **keine offen.**
 - Gebündeltes Speichern (`async_delay_save`), Entitäten-Updates nur für betroffene Personen/Zeitpläne.
 - `slots=True` für alle Modelle, `frozenset` für Mengenprüfungen, keine Kopien großer Listen pro Anfrage.
 - Frontend: Deltas statt Vollabzug, nachgeladene Views, CSS-Transform-Animation.
-- Messgrößen werden im Code-Doku-Dokument geführt (LOC, Komplexität, Wartbarkeit, Kopplung) und in CI gegen
-  Schwellwerte geprüft (siehe CODE_DOKU.md).
+- Messgrößen (LOC, Komplexität, Wartbarkeit, Kopplung) liefert CodeSkimr; die CI erzwingt Komplexität (ruff), Duplikate und Abdeckung.
 
 ---
 
@@ -496,7 +493,6 @@ Befunde der Stufe hoch oder mittel: **keine offen.**
 | Keine Literale | Konstanten in `const/` (Python) und `constants/` (TS); ruff `PLR2004` (magic values), ESLint `no-magic-numbers`; Ausnahmen nur `0`, `1`, `-1` als Indizes und Tag/Attributnamen in Templates |
 | Klare Schichten | Abschnitt 3.1; Prüfung der Importrichtung mit `import-linter` (Python) und `eslint-plugin-boundaries` (TS) |
 | Keine wilden Verzweigungen | Tabellen/Registries statt `if/elif`-Ketten, `match` nur für Datenformen; Komplexitätsgrenze je Funktion (ruff `C901`, Schwelle 8) |
-| Code-Doku | Jede Änderung am Code wird in CODE_DOKU.md (Änderungsprotokoll) erfasst; der Generator aktualisiert Metriken und Abhängigkeiten; CI schlägt fehl, wenn Code geändert wurde, aber die Doku nicht |
 | README | Bei jeder sichtbaren Funktionsänderung aktualisieren |
 
 ---
