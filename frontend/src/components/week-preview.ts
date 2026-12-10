@@ -13,6 +13,21 @@ import { defineOnce } from './define.ts';
 
 const DAY_OF_MONTH_LENGTH = 2;
 
+type DayState = 'present' | 'absent' | 'exception';
+
+/** Zustand eines Tages: eine Ausnahme gilt als anwesend, wird aber gesondert gezeigt. */
+function dayState(isPresent: boolean, isException: boolean): DayState {
+  if (isException) {
+    return 'exception';
+  }
+  return isPresent ? 'present' : 'absent';
+}
+
+/** Tag im Monat eines ISO-Datums (ohne führende Null); leer ohne Datum. */
+function dayNumber(day: string): string {
+  return day === '' ? '' : String(Number.parseInt(day.slice(-DAY_OF_MONTH_LENGTH), 10));
+}
+
 /**
  * Anwesenheit in Wochenzeilen (Montag bis Sonntag); `present` enthält einen Wert je Tag.
  * Mit `start` (Montag, ISO) zeigen die Tage ihr Datum; mit `tappable` lassen sich abwesende Tage und
@@ -100,28 +115,20 @@ export class TwWeekPreview extends LitElement {
     index: number,
     text: (key: Parameters<typeof translate>[0]) => string,
   ): TemplateResult {
-    const isException = this.exceptions[index] ?? false;
+    const state = dayState(isPresent, this.exceptions[index] ?? false);
     const day = this.start === '' ? '' : addDays(this.start, index);
-    const tap = this.tappable && (isException || !isPresent);
-    const state = isException ? 'exception' : isPresent ? 'present' : 'absent';
-    const classes = [
-      isPresent ? 'day' : 'day absent',
-      isException ? 'exception' : '',
-      tap ? 'tap' : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
+    const tap = this.tappable && state !== 'present';
     const title = `${text('preview.week')} ${String(Math.floor(index / WEEKDAY_COUNT) + 1)}: ${text(`preview.${state}`)}`;
     return html`<button
       type="button"
-      class=${classes}
+      class=${`day ${state}${tap ? ' tap' : ''}`}
       ?disabled=${!tap}
       title=${tap ? `${title} – ${text('preview.tap')}` : title}
       @click=${() => {
         emitChange(this, day);
       }}
     >
-      ${day === '' ? '' : Number.parseInt(day.slice(-DAY_OF_MONTH_LENGTH), 10)}
+      ${dayNumber(day)}
     </button>`;
   }
 
