@@ -4,7 +4,14 @@ import type { TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 
 import { modelsOf } from '../api/index.ts';
-import type { GoalWindow, PersonObject, ScheduleObject, StatisticsReport, TaskGoal, TaskObject } from '../api/index.ts';
+import type {
+  GoalWindow,
+  PersonObject,
+  ScheduleObject,
+  StatisticsReport,
+  TaskGoal,
+  TaskObject,
+} from '../api/index.ts';
 import { baseStyles, tokenStyles, viewStyles } from '../components/index.ts';
 import type { ChipItem } from '../components/index.ts';
 import '../components/index.ts';
