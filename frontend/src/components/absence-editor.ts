@@ -262,6 +262,7 @@ export class TwAbsenceEditor extends LocalizedElement {
           exceptions.some((item) => this.#covers(item, addDays(start, index))),
         )}
         .tappable=${start !== ''}
+        .min=${this.today}
         @tw-change=${onChange<string>((day) => {
           this.#set(toggleExceptionDay(this.value, day));
         })}
@@ -339,6 +340,7 @@ export class TwAbsenceEditor extends LocalizedElement {
           type="date"
           .label=${this.text('absence.start')}
           .value=${this._from}
+          .min=${this.today}
           @tw-change=${onChange<string>((from) => {
             this._from = from;
             this._to = this._to < from ? from : this._to;
@@ -348,6 +350,7 @@ export class TwAbsenceEditor extends LocalizedElement {
           type="date"
           .label=${this.text('absence.end')}
           .value=${this._to}
+          .min=${this._from === '' ? this.today : this._from}
           @tw-change=${onChange<string>((to) => {
             this._to = to;
           })}
@@ -357,7 +360,7 @@ export class TwAbsenceEditor extends LocalizedElement {
         <button
           type="button"
           class="plain"
-          ?disabled=${this._from === '' || this._to < this._from}
+          ?disabled=${this._from === '' || this._from < this.today || this._to < this._from}
           @click=${() => {
             this.#set([...this.value, newException(this._from, this._to)]);
             this._adding = false;

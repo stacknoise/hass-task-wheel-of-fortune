@@ -18,6 +18,7 @@ export class TwField extends LitElement {
     error: { type: String },
     placeholder: { type: String },
     maxlength: { type: Number },
+    min: { type: String },
     suggestions: { attribute: false },
   };
 
@@ -41,6 +42,7 @@ export class TwField extends LitElement {
   declare error: string;
   declare placeholder: string;
   declare maxlength: number;
+  declare min: string;
   /** Vorschläge zum Suchen und Wählen; freie Eingabe bleibt möglich. */
   declare suggestions: readonly { readonly id: string; readonly label: string }[];
 
@@ -52,6 +54,7 @@ export class TwField extends LitElement {
     this.error = '';
     this.placeholder = '';
     this.maxlength = 0;
+    this.min = '';
     this.suggestions = [];
   }
 
@@ -65,6 +68,7 @@ export class TwField extends LitElement {
           type=${this.type}
           placeholder=${this.placeholder}
           maxlength=${this.maxlength > 0 ? this.maxlength : nothing}
+          min=${this.min === '' ? nothing : this.min}
           list=${this.suggestions.length > 0 ? LIST_ID : nothing}
           aria-invalid=${this.error ? 'true' : 'false'}
           @input=${(event: Event) => {

@@ -38,6 +38,7 @@ export class TwWeekPreview extends LitElement {
     present: { attribute: false },
     exceptions: { attribute: false },
     start: { type: String },
+    min: { type: String },
     tappable: { type: Boolean },
     language: { type: String },
   };
@@ -79,7 +80,10 @@ export class TwWeekPreview extends LitElement {
         outline: 2px dashed var(--tw-color-success);
       }
       .day.exception {
-        background: var(--tw-color-success);
+        box-sizing: border-box;
+        border: 2px dashed var(--tw-color-success);
+        background: color-mix(in srgb, var(--tw-color-success) 20%, transparent);
+        color: var(--tw-color-success);
         font-weight: 600;
       }
       .day.absent {
@@ -98,6 +102,7 @@ export class TwWeekPreview extends LitElement {
   declare present: readonly boolean[];
   declare exceptions: readonly boolean[];
   declare start: string;
+  declare min: string;
   declare tappable: boolean;
   declare language: string;
 
@@ -106,6 +111,7 @@ export class TwWeekPreview extends LitElement {
     this.present = [];
     this.exceptions = [];
     this.start = '';
+    this.min = '';
     this.tappable = false;
     this.language = '';
   }
@@ -117,7 +123,7 @@ export class TwWeekPreview extends LitElement {
   ): TemplateResult {
     const state = dayState(isPresent, this.exceptions[index] ?? false);
     const day = this.start === '' ? '' : addDays(this.start, index);
-    const tap = this.tappable && state !== 'present';
+    const tap = this.tappable && state !== 'present' && (this.min === '' || day >= this.min);
     const title = `${text('preview.week')} ${String(Math.floor(index / WEEKDAY_COUNT) + 1)}: ${text(`preview.${state}`)}`;
     return html`<button
       type="button"
