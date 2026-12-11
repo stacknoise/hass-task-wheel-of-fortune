@@ -79,7 +79,10 @@ export class TwWeekPreview extends LitElement {
         outline: 2px dashed var(--tw-color-success);
       }
       .day.exception {
-        background: var(--tw-color-success);
+        box-sizing: border-box;
+        border: 2px dashed var(--tw-color-success);
+        background: color-mix(in srgb, var(--tw-color-success) 20%, transparent);
+        color: var(--tw-color-success);
         font-weight: 600;
       }
       .day.absent {
