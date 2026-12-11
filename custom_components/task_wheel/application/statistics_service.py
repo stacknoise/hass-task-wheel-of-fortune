@@ -54,10 +54,6 @@ class StatisticsService:
         """Nimmt alle Zuteilungen einer gelöschten Runde aus den Aggregaten (inkl. Punkte)."""
         self.record(round_, (AssignmentChange(item, None) for item in round_.assignments))
 
-    def rebuild(self) -> None:
-        """Berechnet alle Aggregate aus den Rohdaten neu (Reparatur, z. B. nach Datenfehlern)."""
-        self._history.set_aggregates(aggregate.recompute(self._history.rounds.values()))
-
     def report(
         self,
         now: dt.datetime,

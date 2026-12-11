@@ -4,7 +4,6 @@ import datetime as dt
 
 from custom_components.task_wheel.domain.draw.feasibility import (
     feasible_persons,
-    feasible_tasks,
     is_feasible,
     participants,
     pick_assignable,
@@ -69,7 +68,6 @@ def test_tasks_nobody_can_do_are_left_out():
     only_a = task(id="t1", allowed=frozenset({"a"}))
     anyone = task(id="t2", allowed=frozenset())
     assert not is_feasible(only_a, context) and is_feasible(anyone, context)
-    assert feasible_tasks([only_a, anyone], context) == (anyone,)
     ignoring = task(id="t3", allowed=frozenset({"a"}), respect_absence=False)
     assert is_feasible(ignoring, context)
 
