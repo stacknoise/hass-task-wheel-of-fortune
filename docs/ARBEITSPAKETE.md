@@ -1,6 +1,6 @@
 # Arbeitspakete: Task Wheel of Fortune
 
-Stand: 2026-11-05 (AP-00 bis AP-19 umgesetzt, Nachträge bis Version 0.9.4 unten) · Grundlage: [KONZEPT.md](KONZEPT.md)
+Stand: 2026-11-05 (AP-00 bis AP-19 umgesetzt, Nachträge bis Version 0.10.0 unten) · Grundlage: [KONZEPT.md](KONZEPT.md)
 
 Größen: **S** ≈ bis 1 Tag · **M** ≈ 2–3 Tage · **L** ≈ 4–5 Tage (Richtwerte für eine Person).
 Jedes Paket gilt erst als fertig, wenn die **gemeinsame Definition of Done** erfüllt ist.
@@ -228,7 +228,7 @@ Der Generator samt `CODE_DOKU.md` wurde am 2026-12-10 entfernt. Als Dokumentatio
 
 ---
 
-## Nachträge nach AP-19 (Version 0.9.4 ergänzt)
+## Nachträge nach AP-19 (Version 0.10.0 ergänzt)
 
 Nach dem ersten Release kamen Änderungen auf Zuruf, ohne eigenes Arbeitspaket. Details je Änderung stehen in `CHANGELOG.md` und in der Git-Historie.
 
@@ -401,3 +401,13 @@ Nach dem ersten Release kamen Änderungen auf Zuruf, ohne eigenes Arbeitspaket. 
 | #162, #163 | CodeSkimr-Konventionen und -Funde, lange Funktionen aufgeteilt |
 | #165 | Statistik: Ansicht ohne Zuteilungen im Zeitraum vollständig anzeigen |
 | – | Version 0.9.4 |
+
+### Version 0.10.0
+
+| PR | Inhalt |
+|---|---|
+| #164, #168 bis #172 | Abhängigkeiten (npm, Python, Actions) |
+| #167 | CodeSkimr-Hinweise an 1.1.0-rc.9 angepasst |
+| #173 | Code-Dokumentation entfernt (CodeSkimr ersetzt sie) |
+| #174 | Ausnahme-Anwesenheit: einmalige Ausnahmen zu Abwesenheiten |
+| – | Version 0.10.0 |
