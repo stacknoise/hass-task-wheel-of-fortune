@@ -55,10 +55,10 @@ def test_zero_capacity_everywhere_falls_back_to_uniform():
 
 
 def test_factory_builds_both_kinds():
-    assert isinstance(WeightingFactory.create(WeightingKind.FAIRNESS), FairnessWeighting)
-    assert isinstance(WeightingFactory.create(WeightingKind.UNIFORM), UniformWeighting)
+    assert isinstance(WeightingFactory().create(WeightingKind.FAIRNESS), FairnessWeighting)
+    assert isinstance(WeightingFactory().create(WeightingKind.UNIFORM), UniformWeighting)
 
 
 def test_factory_rejects_unknown_kind():
     with pytest.raises(UnknownKindError):
-        WeightingFactory.create("nope")  # type: ignore[arg-type]
+        WeightingFactory().create("nope")  # type: ignore[arg-type]

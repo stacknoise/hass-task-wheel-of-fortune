@@ -269,7 +269,7 @@ class DrawService:
 
     def _engine(self) -> DrawEngine:
         """Engine mit der in den Einstellungen gewählten Gewichtung."""
-        return DrawEngine(WeightingFactory.create(self._config.settings.weighting), self._rng)
+        return DrawEngine(WeightingFactory().create(self._config.settings.weighting), self._rng)
 
     def _schedule(self, schedule_id: ScheduleId, origin: RoundOrigin) -> Schedule:
         """Der Zeitplan, sofern er ausgelost werden darf (Pausierte nur von Hand)."""
