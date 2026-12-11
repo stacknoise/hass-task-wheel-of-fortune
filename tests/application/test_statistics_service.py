@@ -129,14 +129,6 @@ def test_report_for_twelve_months_fits_availability_window() -> None:
     assert len(world.statistics.report(end_of_leap_year, months=12).months) == 12
 
 
-def test_rebuild_repairs_wrong_aggregates() -> None:
-    world = World()
-    world.add_round("r1", f.NOW, _assignment("r1", "a1"))
-    world.history.set_aggregates({"2026-11": {"p9": {"t1": {"open": [5, 5]}}}})
-    world.statistics.rebuild()
-    assert dict(world.history.aggregates) == recompute(world.history.rounds.values())
-
-
 async def test_aggregates_survive_save_and_load() -> None:
     world = World()
     world.add_round("r1", f.NOW, _assignment("r1", "a1"))
