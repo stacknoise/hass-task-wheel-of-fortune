@@ -1,7 +1,8 @@
+import type { EntryWire, IntervalWire, ScheduleWire } from '../types/index.ts';
 import { css, html, nothing } from 'lit';
 import type { TemplateResult } from 'lit';
 
-import type { ScheduleWire, Snapshot } from '../api/index.ts';
+import type { Snapshot } from '../api/index.ts';
 import { describeInterval, onChange } from '../components/index.ts';
 import type { ChipOption, SectionTab } from '../components/index.ts';
 import type { AnimationKind, IntervalUnit, ScheduleMode, ScheduleTab } from '../constants/index.ts';
@@ -30,7 +31,6 @@ import {
   fromLocalInput,
   localInput,
 } from '../state/index.ts';
-import type { EntryWire, IntervalWire } from '../state/index.ts';
 import { personOptions, taskOptions } from './chip-options.ts';
 import { ConfigView } from './config-view.ts';
 import type { ConfigTexts } from './config-view.ts';

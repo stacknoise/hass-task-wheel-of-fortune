@@ -1,6 +1,6 @@
+import type { PersonWire, ScheduleWire, TaskWire } from '../types/index.ts';
 /** Typisierter Zugriff auf die Sammlungen des Snapshots (die Leitung liefert `WireObject`). */
 
-import type { PersonWire, ScheduleWire, TaskWire } from './config-types.ts';
 import type { Snapshot } from './types.ts';
 
 export function personsOf(snapshot: Snapshot): readonly PersonWire[] {

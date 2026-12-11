@@ -1,8 +1,9 @@
+import type { TaskWire } from '../types/index.ts';
 import { html, nothing } from 'lit';
 import type { TemplateResult } from 'lit';
 
 import { personsOf } from '../api/index.ts';
-import type { AreaOption, Snapshot, TaskWire } from '../api/index.ts';
+import type { AreaOption, Snapshot } from '../api/index.ts';
 import { onChange } from '../components/index.ts';
 import '../components/index.ts';
 import {

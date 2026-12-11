@@ -40,7 +40,7 @@ Please report security vulnerabilities confidentially, see [SECURITY.md](../SECU
 
 ## CodeSkimr layers
 
-`.codeskimr.toml` in the repository root defines the layers for CodeSkimr (Python backend and TypeScript panel). They mirror the `import-linter` and `eslint-plugin-boundaries` rules. Layers only apply to folder projects in CodeSkimr (not to git projects). After a change: rescan the folder and run `check_rules`; violations are reported, not fixed by loosening `may_use`. Keep the file in sync when a package is added, renamed or moved.
+`.codeskimr.toml` in the repository root defines the layers for CodeSkimr (Python backend and TypeScript panel). They mirror the `import-linter` and `eslint-plugin-boundaries` rules. Layers only apply to folder projects in CodeSkimr (not to git projects). After a change: rescan the folder and run `check_rules`; violations are reported, not fixed by loosening `may_use`. Keep the file in sync when a package is added, renamed or moved. The wire types of the panel (`frontend/src/types`) form their own layer below API and state: CodeSkimr follows a re-export to the definition, so a type that components use must not be defined in `api`.
 
 ### Convention check
 

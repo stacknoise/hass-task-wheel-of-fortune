@@ -1,5 +1,6 @@
+import type { EntryWire } from '../types/index.ts';
 import { schedulesOf } from '../api/index.ts';
-import type { EntryWire, PanelRoundWire, Snapshot, WireObject } from '../api/index.ts';
+import type { PanelRoundWire, Snapshot, WireObject } from '../api/index.ts';
 import { EMPTY_TEXT } from '../constants/index.ts';
 import type { AnimationKind } from '../constants/index.ts';
 import { animationsOf } from './animation.ts';

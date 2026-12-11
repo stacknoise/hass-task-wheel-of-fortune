@@ -6,20 +6,7 @@ export { ABSENCE_BUILDERS, INTERVAL_DEFAULT, defaultStart, newEntry } from './fa
 export { LiveLoad, RevisionTracker, assignmentRevision } from './revision.ts';
 export { Store } from './store.ts';
 export type { LoadStatus, StoreState } from './store.ts';
-export type {
-  AbsenceRuleWire,
-  AbsenceWire,
-  PresentOnceWire,
-  ApiFailure,
-  EntryWire,
-  IntervalWire,
-  PersonWire,
-  PlanIssueWire,
-  PlanPreviewWire,
-  PlanTrackWire,
-  ScheduleWire,
-  TaskWire,
-} from '../api/index.ts';
+export type { ApiFailure } from '../api/index.ts';
 export { areaNames, roomRefsOf, roomsOf } from './areas.ts';
 export type { AreaNames, RoomRef } from './areas.ts';
 export { animationsOf, isAnimationKind, pickAnimation } from './animation.ts';

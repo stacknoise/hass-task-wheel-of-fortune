@@ -1,3 +1,4 @@
+import type { AbsenceWire, PlanPreviewWire } from '../types/index.ts';
 import {
   EVENT_CONNECTION_READY,
   FIELD_ABSENCES,
@@ -44,7 +45,6 @@ import {
 } from '../constants/index.ts';
 import { compareText } from './collate.ts';
 import type { ConfigResource } from '../constants/index.ts';
-import type { AbsenceWire } from './config-types.ts';
 import type {
   DecisionPage,
   DecisionQuery,
@@ -59,7 +59,6 @@ import type {
   NotifyTarget,
   PanelRoundWire,
   PlanPreviewRequest,
-  PlanPreviewWire,
   PreviewReply,
   ReplaceTaskReply,
   ReplacementsReply,

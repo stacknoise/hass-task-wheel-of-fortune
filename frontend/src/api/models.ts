@@ -1,7 +1,7 @@
+import type { EntryWire } from '../types/index.ts';
 /** Typisierte Sicht auf die Objekte und Antworten der WebSocket-API (KONZEPT §6.4). */
 
 import type { AssignmentStatus } from '../constants/index.ts';
-import type { EntryWire } from './config-types.ts';
 import type { Snapshot, WireObject } from './types.ts';
 
 export interface PersonObject extends WireObject {

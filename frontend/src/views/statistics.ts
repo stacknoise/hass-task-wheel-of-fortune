@@ -1,10 +1,10 @@
+import type { EntryWire } from '../types/index.ts';
 import { LitElement, css, html, nothing, unsafeCSS } from 'lit';
 import type { TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 
 import { modelsOf } from '../api/index.ts';
 import type {
-  EntryWire,
   GoalWindow,
   PersonObject,
   ScheduleObject,

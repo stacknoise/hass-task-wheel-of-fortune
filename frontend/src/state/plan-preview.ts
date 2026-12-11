@@ -1,6 +1,7 @@
+import type { PlanPreviewWire } from '../types/index.ts';
 import type { ReactiveControllerHost } from 'lit';
 
-import type { ApiClient, PlanPreviewRequest, PlanPreviewWire } from '../api/index.ts';
+import type { ApiClient, PlanPreviewRequest } from '../api/index.ts';
 import { PLAN_PREVIEW_DEBOUNCE_MS } from '../constants/index.ts';
 import { AsyncValue } from './async-value.ts';
 

@@ -1,6 +1,6 @@
+import type { AbsenceWire } from '../types/index.ts';
 import { describe, expect, it } from 'vitest';
 
-import type { AbsenceWire } from '../api/index.ts';
 import { addDays, mondayOf } from './dates.ts';
 import { activeExceptions, isException, newException, toggleExceptionDay } from './exceptions.ts';
 

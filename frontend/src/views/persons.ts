@@ -1,8 +1,9 @@
+import type { AbsenceWire, PersonWire } from '../types/index.ts';
 import { css, html, unsafeCSS } from 'lit';
 import type { TemplateResult } from 'lit';
 
 import { tasksOf } from '../api/index.ts';
-import type { PersonWire, Snapshot } from '../api/index.ts';
+import type { Snapshot } from '../api/index.ts';
 import { onChange } from '../components/index.ts';
 import '../components/index.ts';
 import {
@@ -17,7 +18,6 @@ import {
 } from '../constants/index.ts';
 import type { Load } from '../constants/index.ts';
 import { AsyncValue, allowsPerson, dayOf } from '../state/index.ts';
-import type { AbsenceWire } from '../state/index.ts';
 import { ConfigView } from './config-view.ts';
 import type { ConfigTexts } from './config-view.ts';
 import { defineOnce } from '../components/define.ts';

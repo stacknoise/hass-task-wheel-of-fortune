@@ -1,6 +1,6 @@
+import type { AbsenceWire, EntryWire, IntervalWire } from '../types/index.ts';
 /** Fabriken der Standardwerte (Abwesenheit, Zeitplan-Eintrag, Intervall, Beginn); die Tabelle ersetzt Verzweigungen. */
 
-import type { AbsenceWire, EntryWire, IntervalWire } from '../api/index.ts';
 import {
   DEFAULT_ABSENT_WEEKDAYS,
   DEFAULT_INTERVAL_EVERY,
