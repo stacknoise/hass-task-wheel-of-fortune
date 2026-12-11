@@ -5,6 +5,11 @@ Die Release-Notizen auf GitHub werden zusätzlich aus den Pull Requests erzeugt 
 
 ## [Unveröffentlicht]
 
+## [0.10.1] – 2026-12-11
+
+- **Geändert:** Ausnahme-Tage erscheinen in der Wochenvorschau mit grün gestricheltem Rahmen und leicht grün getöntem Hintergrund statt als durchgehend grüne Fläche
+- Intern: Wire-Typen des Frontends liegen in einer eigenen Schicht, zwei ungenutzte Symbole sind entfernt, und die Fabriken für Gewichtung und Benachrichtigung sind wie die übrigen Instanzen mit austauschbarer Registry aufgebaut (unbekannte Benachrichtigungsart wirft einen sauberen Fehler). Keine Verhaltensänderung bei gültigen Eingaben
+
 ## [0.10.0] – 2026-12-11
 
 - **Neu:** Ausnahme-Anwesenheit. Im Dialog „Person bearbeiten“ gibt es unter den Abwesenheiten den Bereich „Ausnahmen“: ein einzelner Tag oder ein Zeitraum, an dem die Person trotz jeder Abwesenheit (auch wiederkehrender) anwesend ist. Schnellster Weg: einen schraffierten Tag in der Wochenvorschau antippen, nochmal antippen nimmt es zurück. Die Auslosung (Tag der Auslosung), die Machbarkeitsprüfung, der Tausch und die Statistik nutzen dieselbe Anwesenheit. Vergangene Ausnahmen verschwinden von selbst (beim Speichern der Person entfernt). Gespeichert wird sie als Eintrag der Art `present_once` in der Liste der Abwesenheiten; bestehende Daten laden unverändert
@@ -172,7 +177,8 @@ Erste Veröffentlichung über HACS als benutzerdefiniertes Repository.
 - Fairness-Gewichtung, Tausch mit Joker, „Bleibt unerledigt“, Historie mit CSV-Export und Statistiken
 - Home-Assistant-Anbindung: Dienste, Events, Sensoren, To-do-Listen, Buttons, Benachrichtigungen
 
-[Unveröffentlicht]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.10.0...HEAD
+[Unveröffentlicht]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.4...v0.10.0
 [0.9.4]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.2...v0.9.3

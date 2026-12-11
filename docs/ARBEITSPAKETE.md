@@ -1,6 +1,6 @@
 # Arbeitspakete: Task Wheel of Fortune
 
-Stand: 2026-11-05 (AP-00 bis AP-19 umgesetzt, Nachträge bis Version 0.10.0 unten) · Grundlage: [KONZEPT.md](KONZEPT.md)
+Stand: 2026-11-05 (AP-00 bis AP-19 umgesetzt, Nachträge bis Version 0.10.1 unten) · Grundlage: [KONZEPT.md](KONZEPT.md)
 
 Größen: **S** ≈ bis 1 Tag · **M** ≈ 2–3 Tage · **L** ≈ 4–5 Tage (Richtwerte für eine Person).
 Jedes Paket gilt erst als fertig, wenn die **gemeinsame Definition of Done** erfüllt ist.
@@ -228,7 +228,7 @@ Der Generator samt `CODE_DOKU.md` wurde am 2026-12-10 entfernt. Als Dokumentatio
 
 ---
 
-## Nachträge nach AP-19 (Version 0.10.0 ergänzt)
+## Nachträge nach AP-19 (Version 0.10.1 ergänzt)
 
 Nach dem ersten Release kamen Änderungen auf Zuruf, ohne eigenes Arbeitspaket. Details je Änderung stehen in `CHANGELOG.md` und in der Git-Historie.
 
@@ -411,3 +411,13 @@ Nach dem ersten Release kamen Änderungen auf Zuruf, ohne eigenes Arbeitspaket. 
 | #173 | Code-Dokumentation entfernt (CodeSkimr ersetzt sie) |
 | #174 | Ausnahme-Anwesenheit: einmalige Ausnahmen zu Abwesenheiten |
 | – | Version 0.10.0 |
+
+### Version 0.10.1
+
+| PR | Inhalt |
+|---|---|
+| #176 | Frontend: Wire-Typen in eigener Schicht |
+| #177 | Ungenutzte Symbole entfernt |
+| #178 | Fabriken angeglichen (Instanz mit Registry, sauberer Fehler) |
+| #179 | Wochenvorschau: Ausnahme-Tage grün gestrichelt |
+| – | Version 0.10.1 |
