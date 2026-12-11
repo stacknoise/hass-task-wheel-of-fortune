@@ -17,26 +17,13 @@ export type {
   Snapshot,
   SpinReply,
   SpinRestReply,
-  PlanIssueWire,
   PlanPreviewRequest,
-  PlanPreviewWire,
-  PlanTrackWire,
   TaskDrawWire,
   WireExclusion,
   NotifyTarget,
   WireObject,
   WireSegment,
 } from './types.ts';
-export type {
-  AbsenceRuleWire,
-  AbsenceWire,
-  PresentOnceWire,
-  EntryWire,
-  IntervalWire,
-  PersonWire,
-  ScheduleWire,
-  TaskWire,
-} from './config-types.ts';
 export { failureFor, parseFailure } from './errors.ts';
 export type { ApiFailure } from './errors.ts';
 export { personsOf, schedulesOf, tasksOf } from './collections.ts';

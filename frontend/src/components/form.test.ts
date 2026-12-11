@@ -1,7 +1,7 @@
+import type { EntryWire, PlanPreviewWire } from '../types/index.ts';
 import { describe, expect, it } from 'vitest';
 
 import { EVENT_CHANGE, EVENT_GOTO_TASK, FORM_TAGS } from '../constants/index.ts';
-import type { EntryWire, PlanPreviewWire } from '../state/index.ts';
 import { describeInterval, describeSpan } from './summaries.ts';
 import './index.ts';
 

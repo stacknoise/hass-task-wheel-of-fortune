@@ -4,13 +4,14 @@ import tseslint from 'typescript-eslint';
 
 // Hexfarben (#rgb, #rrggbb, #rrggbbaa) und rgb()/rgba()/hsl()/hsla() als Muster für Selektoren.
 const COLOR_LITERAL = '#[0-9a-fA-F]{3,8}\\b|\\b(?:rgba?|hsla?)\\(';
-const LAYERS = ['views', 'components', 'state', 'api', 'i18n', 'constants'];
-// Erlaubte Importrichtung: views -> components -> state/api -> constants/i18n
+const LAYERS = ['views', 'components', 'state', 'api', 'types', 'i18n', 'constants'];
+// Erlaubte Importrichtung: views -> components -> state -> api -> types -> constants/i18n
 const ALLOWED = {
-  views: ['components', 'state', 'api', 'i18n', 'constants'],
-  components: ['state', 'i18n', 'constants'],
-  state: ['api', 'constants'],
-  api: ['constants'],
+  views: ['components', 'state', 'api', 'types', 'i18n', 'constants'],
+  components: ['state', 'types', 'i18n', 'constants'],
+  state: ['api', 'types', 'constants'],
+  api: ['types', 'constants'],
+  types: ['constants'],
   i18n: ['constants'],
   constants: [],
 };

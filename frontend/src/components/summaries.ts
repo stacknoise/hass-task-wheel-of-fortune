@@ -1,8 +1,8 @@
+import type { IntervalWire } from '../types/index.ts';
 import { INTERVAL_UNIT_HOURS } from '../constants/index.ts';
 import type { IntervalUnit } from '../constants/index.ts';
 import { formatNumber } from '../i18n/format.ts';
 import { translate } from '../i18n/index.ts';
-import type { IntervalWire } from '../state/index.ts';
 
 const SINGULAR = 1;
 /** Ab zwei Tagen zählt eine Dauer in Tagen, auch mit Bruchteil. */

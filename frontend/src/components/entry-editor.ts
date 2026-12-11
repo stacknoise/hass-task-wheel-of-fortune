@@ -1,3 +1,4 @@
+import type { EntryWire } from '../types/index.ts';
 import { css, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
@@ -13,7 +14,6 @@ import type { EntryFilter, EntryMode } from '../constants/index.ts';
 import { translate } from '../i18n/index.ts';
 import type { TextKey } from '../i18n/index.ts';
 import { newEntry } from '../state/index.ts';
-import type { EntryWire } from '../state/index.ts';
 import { emitChange, onChange } from './change.ts';
 import type { ChipOption } from './chip-select.ts';
 import { formStyles, stackStyles } from './formStyles.ts';

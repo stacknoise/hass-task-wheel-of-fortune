@@ -1,3 +1,4 @@
+import type { AbsenceRuleWire, AbsenceWire, PresentOnceWire } from '../types/index.ts';
 import { css, html, nothing, unsafeCSS } from 'lit';
 import type { TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
@@ -14,7 +15,6 @@ import {
   newException,
   toggleExceptionDay,
 } from '../state/index.ts';
-import type { AbsenceRuleWire, AbsenceWire, PresentOnceWire } from '../state/index.ts';
 import { emitChange, onChange } from './change.ts';
 import './chip-select.ts';
 import './field.ts';

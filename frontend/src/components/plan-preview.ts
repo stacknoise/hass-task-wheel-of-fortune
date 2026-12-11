@@ -1,3 +1,4 @@
+import type { PlanIssueWire, PlanPreviewWire, PlanTrackWire } from '../types/index.ts';
 import { css, html, nothing } from 'lit';
 import type { TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
@@ -12,7 +13,6 @@ import {
 } from '../constants/index.ts';
 import { hasText, translate } from '../i18n/index.ts';
 import type { TextKey } from '../i18n/index.ts';
-import type { PlanIssueWire, PlanPreviewWire, PlanTrackWire } from '../state/index.ts';
 import { defineOnce } from './define.ts';
 import type { ChipOption } from './chip-select.ts';
 import { onChange } from './change.ts';

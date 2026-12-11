@@ -1,7 +1,8 @@
+import type { PlanPreviewWire } from '../types/index.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiClient } from '../api/index.ts';
-import type { PlanPreviewRequest, PlanPreviewWire } from '../api/index.ts';
+import type { PlanPreviewRequest } from '../api/index.ts';
 import { FakeHass } from '../api/fake-hass.testing.ts';
 import { PLAN_PREVIEW_DEBOUNCE_MS } from '../constants/index.ts';
 import { PlanPreviewLoader } from './plan-preview.ts';

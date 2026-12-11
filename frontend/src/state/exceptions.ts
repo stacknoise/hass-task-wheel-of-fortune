@@ -1,7 +1,7 @@
+import type { AbsenceWire, PresentOnceWire } from '../types/index.ts';
 /** Ausnahme-Anwesenheiten in der Abwesenheitsliste: erkennen, ablaufen lassen, Tag umschalten; reine Funktionen. */
 
 import { PRESENT_ONCE_KIND } from '../constants/index.ts';
-import type { AbsenceWire, PresentOnceWire } from '../api/index.ts';
 import { addDays } from './dates.ts';
 
 /** Ist der Eintrag eine Ausnahme-Anwesenheit? */

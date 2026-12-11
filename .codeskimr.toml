@@ -67,9 +67,14 @@ namespaces = ["frontend.src.constants"]
 may_use = []
 
 [[layers]]
+name = "Frontend Typen"
+namespaces = ["frontend.src.types"]
+may_use = ["Frontend Konstanten"]
+
+[[layers]]
 name = "Frontend API"
 namespaces = ["frontend.src.api"]
-may_use = ["Frontend Konstanten"]
+may_use = ["Frontend Typen", "Frontend Konstanten"]
 
 [[layers]]
 name = "Frontend Texte"
@@ -79,14 +84,14 @@ may_use = ["Frontend Konstanten"]
 [[layers]]
 name = "Frontend Zustand"
 namespaces = ["frontend.src.state"]
-may_use = ["Frontend API", "Frontend Konstanten"]
+may_use = ["Frontend API", "Frontend Typen", "Frontend Konstanten"]
 
 [[layers]]
 name = "Frontend Komponenten"
 namespaces = ["frontend.src.components"]
-may_use = ["Frontend Zustand", "Frontend Texte", "Frontend Konstanten"]
+may_use = ["Frontend Zustand", "Frontend Typen", "Frontend Texte", "Frontend Konstanten"]
 
 [[layers]]
 name = "Frontend Ansichten"
 namespaces = ["frontend.src.views", "frontend.src.task-wheel-panel"]
-may_use = ["Frontend Komponenten", "Frontend Zustand", "Frontend API", "Frontend Texte", "Frontend Konstanten"]
+may_use = ["Frontend Komponenten", "Frontend Zustand", "Frontend API", "Frontend Typen", "Frontend Texte", "Frontend Konstanten"]

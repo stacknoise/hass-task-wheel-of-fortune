@@ -1,7 +1,8 @@
+import type { PlanPreviewWire } from './types/index.ts';
 import { describe, expect, it, vi } from 'vitest';
 
 import { FakeHass } from './api/fake-hass.testing.ts';
-import type { PlanPreviewWire, Snapshot } from './api/index.ts';
+import type { Snapshot } from './api/index.ts';
 import {
   ANIMATION_KINDS,
   DEFAULT_ANIMATIONS,
