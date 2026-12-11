@@ -32,11 +32,6 @@ def is_feasible(task: Task, context: DrawContext) -> bool:
     return bool(feasible_persons(task, context))
 
 
-def feasible_tasks(tasks: Iterable[Task], context: DrawContext) -> tuple[Task, ...]:
-    """Die Aufgaben, die im Fenster mindestens eine Person übernehmen kann (Reihenfolge bleibt)."""
-    return tuple(task for task in tasks if is_feasible(task, context))
-
-
 def assignable_tasks(tasks: Iterable[Task], context: DrawContext) -> int:
     """Wie viele der Aufgaben gleichzeitig vergeben werden können (je Person eine)."""
     return assignable_count([feasible_persons(task, context) for task in tasks])
