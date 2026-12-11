@@ -5,6 +5,8 @@ Die Release-Notizen auf GitHub werden zusätzlich aus den Pull Requests erzeugt 
 
 ## [Unveröffentlicht]
 
+## [0.10.0] – 2026-12-11
+
 - **Neu:** Ausnahme-Anwesenheit. Im Dialog „Person bearbeiten“ gibt es unter den Abwesenheiten den Bereich „Ausnahmen“: ein einzelner Tag oder ein Zeitraum, an dem die Person trotz jeder Abwesenheit (auch wiederkehrender) anwesend ist. Schnellster Weg: einen schraffierten Tag in der Wochenvorschau antippen, nochmal antippen nimmt es zurück. Die Auslosung (Tag der Auslosung), die Machbarkeitsprüfung, der Tausch und die Statistik nutzen dieselbe Anwesenheit. Vergangene Ausnahmen verschwinden von selbst (beim Speichern der Person entfernt). Gespeichert wird sie als Eintrag der Art `present_once` in der Liste der Abwesenheiten; bestehende Daten laden unverändert
 
 ## [0.9.4] – 2026-12-01
@@ -170,7 +172,8 @@ Erste Veröffentlichung über HACS als benutzerdefiniertes Repository.
 - Fairness-Gewichtung, Tausch mit Joker, „Bleibt unerledigt“, Historie mit CSV-Export und Statistiken
 - Home-Assistant-Anbindung: Dienste, Events, Sensoren, To-do-Listen, Buttons, Benachrichtigungen
 
-[Unveröffentlicht]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.4...HEAD
+[Unveröffentlicht]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.4...v0.10.0
 [0.9.4]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/stacknoise/hass-task-wheel-of-fortune/compare/v0.9.1...v0.9.2
