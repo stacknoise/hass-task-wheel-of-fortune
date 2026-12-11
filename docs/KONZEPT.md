@@ -1,6 +1,6 @@
 # Technisches Konzept: Task Wheel of Fortune für Home Assistant
 
-Stand: 2026-11-05 (Version 0.9.4) · Status: **Abgestimmt** (Pattern und Annahmen §11 bestätigt) · Grundlage: UI-Mockups in `mockups/` (PR #1)
+Stand: 2026-11-05 (Version 0.10.0) · Status: **Abgestimmt** (Pattern und Annahmen §11 bestätigt) · Grundlage: UI-Mockups in `mockups/` (PR #1)
 
 Dieses Dokument beschreibt Architektur, Datenmodell, Algorithmen, Schnittstellen und Qualitätsregeln der
 Erweiterung. Die Umsetzung ist in [ARBEITSPAKETE.md](ARBEITSPAKETE.md) geschnitten; als Dokumentations- und Analysewerkzeug für den Code dient CodeSkimr (`.codeskimr.toml`).
