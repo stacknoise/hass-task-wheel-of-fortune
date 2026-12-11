@@ -63,7 +63,7 @@ class FairnessWeighting:
 
 type WeightingBuilder = Callable[[], Weighting]
 
-_BUILDERS: Mapping[WeightingKind, WeightingBuilder] = MappingProxyType(
+WEIGHTING_BUILDERS: Mapping[WeightingKind, WeightingBuilder] = MappingProxyType(
     {
         WeightingKind.FAIRNESS: FairnessWeighting,
         WeightingKind.UNIFORM: UniformWeighting,
@@ -74,14 +74,19 @@ _BUILDERS: Mapping[WeightingKind, WeightingBuilder] = MappingProxyType(
 class WeightingFactory:
     """Erzeugt die Gewichtung zur Einstellung."""
 
-    @staticmethod
-    def create(kind: WeightingKind) -> Weighting:
+    def __init__(
+        self, builders: Mapping[WeightingKind, WeightingBuilder] = WEIGHTING_BUILDERS
+    ) -> None:
+        """Übernimmt die Registry; Tests können eine eigene übergeben."""
+        self._builders = builders
+
+    def create(self, kind: WeightingKind) -> Weighting:
         """Liefert die Strategie zur Art.
 
         Raises:
             UnknownKindError: Die Art ist nicht registriert.
         """
-        builder = _BUILDERS.get(kind)
+        builder = self._builders.get(kind)
         if builder is None:
             raise UnknownKindError(_FIELD_WEIGHTING, kind)
         return builder()

@@ -26,7 +26,7 @@ class HassNotifier:
 
     async def async_send(self, target: str, title: str, message: str) -> None:
         """Sendet mit Zeitlimit; Fehler des Dienstes werden zu `NotifyFailedError`."""
-        sender = NotifierFactory.create(classify(self._hass, target), self._hass)
+        sender = NotifierFactory().create(classify(self._hass, target), self._hass)
         try:
             async with asyncio.timeout(NOTIFY_TIMEOUT_SECONDS):
                 await sender.send(target, title, message)

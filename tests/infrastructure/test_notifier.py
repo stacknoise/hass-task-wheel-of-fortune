@@ -13,6 +13,7 @@ from custom_components.task_wheel.domain.enums import NotifyTargetKind
 from custom_components.task_wheel.domain.errors import (
     InvalidNotifyTargetError,
     NotifyFailedError,
+    UnknownKindError,
 )
 from custom_components.task_wheel.infrastructure.notifier.factory import NotifierFactory
 from custom_components.task_wheel.infrastructure.notifier.hass_notifier import HassNotifier
@@ -117,10 +118,15 @@ async def test_timeout_becomes_notify_failed(monkeypatch: pytest.MonkeyPatch) ->
 
 def test_factory_covers_every_kind() -> None:
     hass = make_hass()
-    senders = {kind: NotifierFactory.create(kind, hass) for kind in NotifyTargetKind}
+    senders = {kind: NotifierFactory().create(kind, hass) for kind in NotifyTargetKind}
     assert isinstance(senders[NotifyTargetKind.NOTIFY_ENTITY], EntitySender)
     assert isinstance(senders[NotifyTargetKind.NOTIFY_SERVICE], ServiceSender)
     assert isinstance(senders[NotifyTargetKind.NONE], NoSender)
+
+
+def test_factory_rejects_unregistered_kind() -> None:
+    with pytest.raises(UnknownKindError):
+        NotifierFactory({}).create(NotifyTargetKind.NONE, make_hass())
 
 
 def test_text_files_have_identical_structure() -> None:
